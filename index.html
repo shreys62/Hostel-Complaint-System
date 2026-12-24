@@ -16,9 +16,7 @@
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
                     colors: {
                         brand: {
                             50: '#eef2ff',
@@ -34,46 +32,26 @@
         }
     </script>
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8fafc;
-        }
-        /* Smooth transitions */
-        .fade-in {
-            animation: fadeIn 0.35s ease-in-out forwards;
-        }
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .fade-in { animation: fadeIn 0.35s ease-in-out forwards; }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        /* Toast slide-in animation */
-        .toast-enter {
-            animation: slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
+        .toast-enter { animation: slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
         @keyframes slideInRight {
             from { opacity: 0; transform: translateX(100%); }
             to { opacity: 1; transform: translateX(0); }
         }
-        /* Custom subtle scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
     </style>
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
 
-    <!-- Toast Notification Container (Replaces native alert()) -->
+    <!-- Toast Notification Container -->
     <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
     <!-- ===================================================================== -->
@@ -89,45 +67,32 @@
                             <path id="abesit-top-arc-auth" d="M 38,100 A 62,62 0 1,1 162,100" />
                             <path id="abesit-bottom-arc-auth" d="M 31,100 A 69,69 0 0,0 169,100" />
                         </defs>
-                        <!-- Serrated Navy Blue Seal Edge -->
                         <path fill="#21356e" d="M 100,4 L 111,16 L 126,9 L 134,23 L 150,20 L 154,36 L 170,38 L 170,54 L 185,60 L 180,76 L 193,86 L 184,100 L 193,114 L 180,124 L 185,140 L 170,146 L 170,162 L 154,164 L 150,180 L 134,177 L 126,191 L 111,184 L 100,196 L 89,184 L 74,191 L 66,177 L 50,180 L 46,164 L 30,162 L 30,146 L 15,140 L 20,124 L 7,114 L 16,100 L 7,86 L 20,76 L 15,60 L 30,54 L 30,38 L 46,36 L 50,20 L 66,23 L 74,9 L 89,16 Z" />
-                        <!-- Inner White Ring -->
                         <circle cx="100" cy="100" r="78" fill="none" stroke="#ffffff" stroke-width="2.2" />
-                        <!-- Curved Top Text: ABESIT -->
                         <text fill="#ffffff" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="27" letter-spacing="3.5">
                             <textPath href="#abesit-top-arc-auth" startOffset="50%" text-anchor="middle">ABESIT</textPath>
                         </text>
-                        <!-- Side Dots -->
                         <circle cx="38" cy="102" r="5.5" fill="#ffffff" />
                         <circle cx="162" cy="102" r="5.5" fill="#ffffff" />
-                        <!-- Curved Bottom Text: College of Engineering -->
                         <text fill="#ffffff" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="14.5" letter-spacing="0.8">
                             <textPath href="#abesit-bottom-arc-auth" startOffset="50%" text-anchor="middle">College of Engineering</textPath>
                         </text>
-                        <!-- Center White Circle -->
                         <circle cx="100" cy="100" r="44" fill="#ffffff" />
-                        <!-- Inner Gear & 'e' Emblem -->
                         <g transform="translate(100, 100)">
                             <path fill="#21356e" d="M 0,-36 L 6,-35 L 8,-29 L 15,-27 L 20,-31 L 25,-26 L 22,-20 L 27,-14 L 33,-14 L 36,-7 L 30,-2 L 30,5 L 35,10 L 32,17 L 25,16 L 20,22 L 22,28 L 16,32 L 11,27 L 4,29 L 1,35 L -6,34 L -8,28 L -15,25 L -20,30 L -25,24 L -22,18 L -27,12 L -33,12 L -36,5 L -30,0 L -30,-7 L -35,-12 L -31,-19 L -24,-18 L -19,-23 L -21,-30 L -14,-33 L -9,-28 L -2,-30 Z" />
                             <circle cx="0" cy="0" r="21" fill="#ffffff" />
-                            <!-- Stylized 'e' -->
-                            <path fill="#21356e" d="M 16,4 A 16.5,16.5 0 1,1 16.5,-2.5 L -16.5,-2.5 L -16.5,4 Z" opacity="0" />
                             <circle cx="0" cy="0" r="17" fill="#21356e" />
-                            <path fill="#ffffff" d="M 11,2 C 10,8.5 5.5,12 0,12 C -6.8,12 -12,6.8 -12,0 C -12,-6.8 -6.8,-12 0,-12 C 6.2,-12 11.2,-7.6 11.9,-1.5 L -12,-1.5" fill="none" stroke="#ffffff" stroke-width="5.2" stroke-linecap="round" />
+                            <path d="M 11,2 C 10,8.5 5.5,12 0,12 C -6.8,12 -12,6.8 -12,0 C -12,-6.8 -6.8,-12 0,-12 C 6.2,-12 11.2,-7.6 11.9,-1.5 L -12,-1.5" fill="none" stroke="#ffffff" stroke-width="5.2" stroke-linecap="round" />
                             <circle cx="-1" cy="-0.5" r="4.2" fill="#21356e" stroke="#ffffff" stroke-width="2" />
                         </g>
                     </svg>
                 </div>
                 <div class="flex flex-col items-start justify-center">
                     <svg class="h-8 sm:h-9 w-auto" viewBox="0 0 380 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ABESIT Group of Institutions">
-                        <!-- Bold Navy Blue ABESIT with Orange Outline (Centered) -->
                         <text x="190" y="64" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="78" letter-spacing="4" fill="#133457" stroke="#ef8e24" stroke-width="5" style="paint-order: stroke fill;">ABESIT</text>
-                        <!-- Inner White Edge Effect -->
                         <text x="190" y="64" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="78" letter-spacing="4" fill="#133457" stroke="#ffffff" stroke-width="1.5" style="paint-order: stroke fill;">ABESIT</text>
-                        <!-- Orange Banner Bar -->
                         <rect x="6" y="70" width="368" height="20" fill="#ef8e24" />
                         <text x="190" y="85" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="13.5" letter-spacing="5.5" fill="#ffffff">GROUP OF INSTITUTIONS</text>
-                        <!-- Bottom Navy Accent Line -->
                         <rect x="6" y="93" width="368" height="4" fill="#133457" />
                     </svg>
                     <p class="text-[14px] font-bold text-slate-600 mt-1 uppercase tracking-wider">Hostel Maintenance Portal</p>
@@ -141,7 +106,6 @@
 
         <!-- Main Welcome & Login Split Container -->
         <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-10 flex flex-col lg:flex-row items-center justify-center gap-10 lg:gap-16">
-            
             <!-- Left Side: Welcoming Hero & Highlights -->
             <div class="w-full lg:w-1/2 space-y-6 text-center lg:text-left fade-in">
                 <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-100/80 text-indigo-700 text-xs font-semibold tracking-wide">
@@ -154,7 +118,6 @@
                     Report electrical, plumbing, Wi-Fi, or room issues in seconds. Track real-time resolution updates directly from hostel wardens and maintenance staff.
                 </p>
 
-                <!-- Feature Highlights Grid -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 max-w-xl mx-auto lg:mx-0">
                     <div class="bg-white/80 backdrop-blur border border-slate-200/70 rounded-2xl p-4 shadow-sm text-left">
                         <div class="w-9 h-9 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center mb-3">
@@ -198,24 +161,25 @@
                         <form id="student-login-form" onsubmit="handleStudentLogin(event)" class="space-y-5">
                             <div>
                                 <h3 class="text-xl font-bold text-slate-900">Student Portal</h3>
-                                <p class="text-sm text-slate-500 mt-1">Sign in securely using your registered mobile number and OTP.</p>
+                                <p class="text-sm text-slate-500 mt-1">Sign in using your Phone Number or Admission Number and OTP.</p>
                             </div>
 
                             <div>
-                                <label for="student-phone" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Mobile Number</label>
+                                <label for="student-identifier" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Phone Number OR Admission Number</label>
                                 <div class="flex gap-2">
                                     <div class="relative flex-1">
-                                        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 text-sm font-medium">+91</span>
-                                        <input type="tel" id="student-phone" maxlength="10" placeholder="9876543210"
-                                            class="w-full pl-12 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-600 transition-all"
-                                            oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                                        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                                            <i class="fa-solid fa-id-card text-sm"></i>
+                                        </span>
+                                        <input type="text" id="student-identifier" placeholder="9876543210 or 2024B0101001"
+                                            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-600 transition-all">
                                     </div>
-                                    <button type="button" id="send-otp-btn" onclick="sendSimulatedOTP()"
+                                    <button type="button" id="send-otp-btn" onclick="sendLoginOTP()"
                                         class="px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold text-sm border border-indigo-200/80 transition-colors whitespace-nowrap">
                                         Send OTP
                                     </button>
                                 </div>
-                                <p id="phone-error" class="text-xs text-rose-600 mt-1.5 hidden"></p>
+                                <p id="login-id-error" class="text-xs text-rose-600 mt-1.5 hidden"></p>
                             </div>
 
                             <div id="otp-section" class="space-y-2">
@@ -223,17 +187,21 @@
                                 <input type="text" id="student-otp" maxlength="6" placeholder="••••••"
                                     class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-center tracking-[0.5em] text-lg font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-600 transition-all"
                                     oninput="this.value = this.value.replace(/[^0-9]/g, '')">
-                                <div id="otp-hint-banner" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-2.5 flex items-center justify-between text-xs text-emerald-800">
-                                    <span><i class="fa-solid fa-circle-check mr-1.5 text-emerald-600"></i>Demo OTP: <strong id="display-otp" class="font-mono tracking-wider text-sm"></strong></span>
-                                    <button type="button" onclick="autoFillOTP()" class="font-semibold text-emerald-700 underline hover:text-emerald-900">Auto-fill</button>
-                                </div>
                                 <p id="otp-error" class="text-xs text-rose-600 hidden"></p>
                             </div>
 
-                            <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-semibold text-sm shadow-lg shadow-indigo-500/25 transition-all flex items-center justify-center gap-2">
+                            <button type="submit" id="student-login-submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-semibold text-sm shadow-lg shadow-indigo-500/25 transition-all flex items-center justify-center gap-2">
                                 <span>Verify &amp; Login</span>
                                 <i class="fa-solid fa-arrow-right text-xs"></i>
                             </button>
+
+                            <div class="pt-4 border-t border-slate-100 text-center">
+                                <p class="text-xs text-slate-600 mb-2">Don't have an account?</p>
+                                <button type="button" onclick="openRegisterModal()"
+                                    class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-indigo-50 text-indigo-700 font-semibold text-sm border border-slate-200 hover:border-indigo-200 transition-colors">
+                                    Please Create Account
+                                </button>
+                            </div>
                         </form>
 
                         <!-- ADMIN LOGIN FORM -->
@@ -269,29 +237,18 @@
                                 <p id="admin-error" class="text-xs text-rose-600 mt-1.5 hidden"></p>
                             </div>
 
-                            <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-slate-800 to-indigo-900 hover:from-slate-900 hover:to-indigo-950 text-white font-semibold text-sm shadow-lg shadow-slate-500/20 transition-all flex items-center justify-center gap-2">
+                            <button type="submit" id="admin-login-submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-slate-800 to-indigo-900 hover:from-slate-900 hover:to-indigo-950 text-white font-semibold text-sm shadow-lg shadow-slate-500/20 transition-all flex items-center justify-center gap-2">
                                 <i class="fa-solid fa-right-to-bracket text-xs"></i>
                                 <span>Login as Admin</span>
                             </button>
                         </form>
-
-                        <!-- Demo Credentials Helper Note -->
-                        <div class="mt-6 pt-5 border-t border-slate-100">
-                            <div class="rounded-xl bg-slate-50 border border-slate-200/70 p-3 text-xs text-slate-600 space-y-1">
-                                <p class="font-semibold text-slate-700 flex items-center gap-1.5">
-                                    <i class="fa-solid fa-circle-info text-indigo-500"></i> Demo Testing Credentials
-                                </p>
-                                <p><span class="font-medium text-slate-800">Student:</span> Any 10-digit phone (e.g. <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200">9876543210</code>) &rarr; Click Send OTP</p>
-                                <p><span class="font-medium text-slate-800">Admin:</span> ID <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200">admin@hostel</code> / Pass <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200">admin123</code></p>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>
         </main>
 
         <footer class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 text-center text-xs text-slate-500">
-            &copy; 2026 ABESIT Hostel Maintenance Portal. All data is stored locally in your browser for demonstration.
+            &copy; 2026 ABESIT Hostel Maintenance Portal. All rights reserved.
         </footer>
     </div>
 
@@ -301,10 +258,10 @@
     <div id="student-view" class="hidden min-h-screen flex flex-col bg-slate-50">
         <!-- Navbar -->
         <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-                <div class="flex items-center gap-3">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-3 min-w-0">
                     <div class="w-10 h-10 shrink-0 rounded-full overflow-hidden shadow-sm bg-white flex items-center justify-center">
-                        <svg class="abesit-logo w-full h-full" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ABESIT College of Engineering Logo">
+                        <svg class="abesit-logo w-full h-full" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ABESIT Logo">
                             <defs>
                                 <path id="abesit-top-arc-student" d="M 38,100 A 62,62 0 1,1 162,100" />
                                 <path id="abesit-bottom-arc-student" d="M 31,100 A 69,69 0 0,0 169,100" />
@@ -329,24 +286,29 @@
                             </g>
                         </svg>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <svg class="h-7 sm:h-8 w-auto" viewBox="0 0 380 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ABESIT Group of Institutions">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <svg class="h-7 sm:h-8 w-auto hidden xs:block" viewBox="0 0 380 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ABESIT Group of Institutions">
                             <text x="190" y="64" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="78" letter-spacing="4" fill="#133457" stroke="#ef8e24" stroke-width="5" style="paint-order: stroke fill;">ABESIT</text>
                             <text x="190" y="64" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="78" letter-spacing="4" fill="#133457" stroke="#ffffff" stroke-width="1.5" style="paint-order: stroke fill;">ABESIT</text>
                             <rect x="6" y="70" width="368" height="20" fill="#ef8e24" />
                             <text x="190" y="85" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="13.5" letter-spacing="5.5" fill="#ffffff">GROUP OF INSTITUTIONS</text>
                             <rect x="6" y="93" width="368" height="4" fill="#133457" />
                         </svg>
-                        <span class="hidden sm:inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">Student Portal</span>
+                        <span class="hidden md:inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">Student Portal</span>
                     </div>
                 </div>
 
-                <div class="flex items-center gap-3 sm:gap-4">
-                    <div class="text-right hidden sm:block">
-                        <p class="text-xs text-slate-500">Logged in as</p>
-                        <p id="student-nav-phone" class="text-sm font-semibold text-slate-900">+91 9876543210</p>
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <div class="text-right leading-tight hidden sm:block">
+                        <p class="text-[11px] text-slate-500">Logged in as</p>
+                        <p id="student-nav-name" class="text-sm font-bold text-slate-900"></p>
+                        <p id="student-nav-adm" class="text-[11px] font-semibold text-indigo-600"></p>
                     </div>
-                    <button onclick="logout()" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-rose-50 hover:text-rose-600 border border-slate-200 hover:border-rose-200 transition-colors flex items-center gap-2">
+                    <button onclick="openAccountModal()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition-colors flex items-center gap-1.5">
+                        <i class="fa-solid fa-user-gear"></i>
+                        <span class="hidden sm:inline">Account</span>
+                    </button>
+                    <button onclick="logout()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 shadow-sm transition-colors flex items-center gap-1.5">
                         <i class="fa-solid fa-arrow-right-from-bracket"></i>
                         <span class="hidden sm:inline">Logout</span>
                     </button>
@@ -359,7 +321,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                     <h2 class="text-2xl font-bold text-slate-900">Student Dashboard</h2>
-                    <p class="text-sm text-slate-500 mt-0.5">Submit maintenance requests and track their progress in real time.</p>
+                    <p class="text-sm text-slate-500 mt-0.5">Submit maintenance requests (max 3 pending at a time) and track live updates.</p>
                 </div>
                 <button onclick="document.getElementById('complaint-form-card').scrollIntoView({ behavior: 'smooth' })"
                     class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-md shadow-indigo-500/20 transition-all">
@@ -369,45 +331,45 @@
 
             <!-- Overview Stats Cards -->
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex items-center justify-between">
+                <div class="bg-indigo-50/70 rounded-2xl p-5 border border-indigo-200/80 shadow-sm flex items-center justify-between">
                     <div>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Complaints</p>
-                        <p id="student-stat-total" class="text-3xl font-extrabold text-slate-900 mt-1">0</p>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-indigo-700">Total Complaints</p>
+                        <p id="student-stat-total" class="text-3xl font-extrabold text-indigo-900 mt-1">0</p>
                     </div>
-                    <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg">
+                    <div class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-lg">
                         <i class="fa-solid fa-clipboard-list"></i>
                     </div>
                 </div>
-                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex items-center justify-between">
+                <div class="bg-amber-50/70 rounded-2xl p-5 border border-amber-200/80 shadow-sm flex items-center justify-between">
                     <div>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-amber-600">Pending</p>
-                        <p id="student-stat-pending" class="text-3xl font-extrabold text-slate-900 mt-1">0</p>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-amber-700">Pending (Max 3)</p>
+                        <p id="student-stat-pending" class="text-3xl font-extrabold text-amber-900 mt-1">0</p>
                     </div>
-                    <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg">
+                    <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg">
                         <i class="fa-solid fa-hourglass-half"></i>
                     </div>
                 </div>
-                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex items-center justify-between">
+                <div class="bg-blue-50/70 rounded-2xl p-5 border border-blue-200/80 shadow-sm flex items-center justify-between">
                     <div>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-blue-600">In Progress</p>
-                        <p id="student-stat-progress" class="text-3xl font-extrabold text-slate-900 mt-1">0</p>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-blue-700">In Progress</p>
+                        <p id="student-stat-progress" class="text-3xl font-extrabold text-blue-900 mt-1">0</p>
                     </div>
-                    <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg">
+                    <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-lg">
                         <i class="fa-solid fa-screwdriver-wrench"></i>
                     </div>
                 </div>
-                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex items-center justify-between">
+                <div class="bg-emerald-50/70 rounded-2xl p-5 border border-emerald-200/80 shadow-sm flex items-center justify-between">
                     <div>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-emerald-600">Resolved</p>
-                        <p id="student-stat-resolved" class="text-3xl font-extrabold text-slate-900 mt-1">0</p>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Resolved</p>
+                        <p id="student-stat-resolved" class="text-3xl font-extrabold text-emerald-900 mt-1">0</p>
                     </div>
-                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">
                         <i class="fa-solid fa-circle-check"></i>
                     </div>
                 </div>
             </div>
 
-            <!-- Main Two-Column Grid: Submit Form + My Complaints -->
+            <!-- Main Two-Column Grid -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 <!-- Submit New Complaint Form -->
                 <div id="complaint-form-card" class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6">
@@ -416,20 +378,23 @@
                     </h3>
                     <p class="text-xs text-slate-500 mb-5">Provide clear details so our maintenance staff can resolve it quickly.</p>
 
+                    <div id="pending-limit-banner" class="hidden mb-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800 flex items-start gap-2">
+                        <i class="fa-solid fa-triangle-exclamation mt-0.5 text-amber-600"></i>
+                        <span>You have reached the limit of <strong>3 pending complaints</strong>. You can file more only after at least one moves to <strong>In Progress</strong> or <strong>Resolved</strong>.</span>
+                    </div>
+
                     <form id="new-complaint-form" onsubmit="handleCreateComplaint(event)" class="space-y-4">
-                        <div class="grid grid-cols-1 gap-4">
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Category</label>
-                                <select id="comp-category" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-600">
-                                    <option value="Electrical">Electrical</option>
-                                    <option value="Plumbing">Plumbing</option>
-                                    <option value="Wi-Fi/Internet">Wi-Fi/Internet</option>
-                                    <option value="Furniture">Furniture</option>
-                                    <option value="Mess/Food">Mess/Food</option>
-                                    <option value="Personal Problem">Personal Problem</option>
-                                    <option value="Other">Other</option>
-                                </select>
-                            </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Category</label>
+                            <select id="comp-category" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-600">
+                                <option value="Electrical">Electrical</option>
+                                <option value="Plumbing">Plumbing</option>
+                                <option value="Internet / Wi-Fi">Internet / Wi-Fi</option>
+                                <option value="Furniture">Furniture</option>
+                                <option value="Mess / Food">Mess / Food</option>
+                                <option value="Personal Problem">Personal Problem</option>
+                                <option value="Other">Other</option>
+                            </select>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -461,7 +426,7 @@
                                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-600 resize-none"></textarea>
                         </div>
 
-                        <!-- Photo Upload Section (Photos Only, Max 15 MB) -->
+                        <!-- Photo Upload (Images Only, Max 15 MB) -->
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1.5">Attach Photo (Optional)</label>
                             <div id="photo-dropzone" class="relative border-2 border-dashed border-slate-300 hover:border-indigo-400 rounded-xl p-4 text-center transition-colors bg-slate-50/60">
@@ -471,7 +436,7 @@
                                         <i class="fa-solid fa-camera text-base"></i>
                                     </div>
                                     <p class="text-xs font-semibold text-slate-700">Click to upload or drag &amp; drop a photo</p>
-                                    <p class="text-[11px] text-slate-500">JPG, PNG, WEBP, GIF &mdash; Max 15 MB</p>
+                                    <p class="text-[11px] text-slate-500">JPG, PNG, WEBP, GIF &mdash; Max 15 MB (auto-deleted 7 days after resolution)</p>
                                 </div>
                                 <div id="photo-preview-wrapper" class="hidden flex items-center justify-between gap-3 bg-white border border-slate-200 rounded-xl p-2 relative z-10">
                                     <div class="flex items-center gap-3 min-w-0">
@@ -489,23 +454,23 @@
                             <p id="photo-error" class="text-xs text-rose-600 mt-1.5 hidden"></p>
                         </div>
 
-                        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-semibold text-sm shadow-md shadow-indigo-500/20 transition-all flex items-center justify-center gap-2">
+                        <button type="submit" id="submit-complaint-btn" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold text-sm shadow-md shadow-indigo-500/20 transition-all flex items-center justify-center gap-2">
                             <i class="fa-solid fa-paper-plane"></i> Submit Complaint
                         </button>
                     </form>
                 </div>
 
-                <!-- My Complaints List/Table -->
+                <!-- My Complaints List -->
                 <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
                     <div class="p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div>
                             <h3 class="text-lg font-bold text-slate-900">My Complaints</h3>
-                            <p class="text-xs text-slate-500">All tickets submitted from your mobile number.</p>
+                            <p class="text-xs text-slate-500">All tickets submitted from your account.</p>
                         </div>
                         <span id="student-list-count" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 w-fit">0 Tickets</span>
                     </div>
 
-                    <div id="student-complaints-container" class="divide-y divide-slate-100 max-h-[600px] overflow-y-auto">
+                    <div id="student-complaints-container" class="divide-y divide-slate-100 max-h-[650px] overflow-y-auto">
                         <!-- Dynamically populated -->
                     </div>
                 </div>
@@ -522,7 +487,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 shrink-0 rounded-full overflow-hidden shadow-sm bg-white p-0.5 flex items-center justify-center">
-                        <svg class="abesit-logo w-full h-full" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ABESIT College of Engineering Logo">
+                        <svg class="abesit-logo w-full h-full" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ABESIT Logo">
                             <defs>
                                 <path id="abesit-top-arc-admin" d="M 38,100 A 62,62 0 1,1 162,100" />
                                 <path id="abesit-bottom-arc-admin" d="M 31,100 A 69,69 0 0,0 169,100" />
@@ -563,10 +528,10 @@
 
                 <div class="flex items-center gap-3 sm:gap-4">
                     <div class="text-right hidden sm:block">
-                        <p class="text-[11px] text-slate-400">Administrator</p>
-                        <p class="text-sm font-semibold text-white">admin@hostel</p>
+                        <p class="text-[11px] text-slate-400">Administrator (Max 5 devices)</p>
+                        <p id="admin-nav-email" class="text-sm font-semibold text-white">admin@hostel</p>
                     </div>
-                    <button onclick="logout()" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-200 bg-slate-800 hover:bg-rose-600 hover:text-white border border-slate-700 transition-colors flex items-center gap-2">
+                    <button onclick="logout()" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 shadow-sm transition-colors flex items-center gap-2">
                         <i class="fa-solid fa-arrow-right-from-bracket"></i>
                         <span class="hidden sm:inline">Logout</span>
                     </button>
@@ -575,66 +540,70 @@
         </header>
 
         <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 fade-in">
-            <!-- Header -->
+            <!-- Header with larger Management Button -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                     <h2 class="text-2xl font-bold text-slate-900">Admin Complaint Management</h2>
-                    <p class="text-sm text-slate-500 mt-0.5">Monitor, filter, update statuses, and add remarks to student complaints.</p>
+                    <p class="text-sm text-slate-500 mt-0.5">Click any colored stat card below to filter complaints instantly.</p>
                 </div>
-                <button onclick="resetDemoData()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-600 text-xs font-semibold border border-slate-200 shadow-sm transition-all">
-                    <i class="fa-solid fa-rotate-right"></i> Reset Demo Data
+                <button onclick="openManagementModal()" class="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-lg shadow-indigo-500/25 transition-all">
+                    <i class="fa-solid fa-screwdriver-wrench text-base"></i> Management
                 </button>
             </div>
 
-            <!-- Admin Stats Cards -->
+            <!-- Colored Clickable Admin Stats Cards -->
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex items-center justify-between">
+                <button type="button" onclick="setAdminStatusFilter('All')" id="card-filter-All"
+                    class="text-left bg-indigo-50 hover:bg-indigo-100 rounded-2xl p-5 border-2 border-indigo-400 shadow-sm flex items-center justify-between transition-all">
                     <div>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Complaints</p>
-                        <p id="admin-stat-total" class="text-3xl font-extrabold text-slate-900 mt-1">0</p>
+                        <p class="text-xs font-bold uppercase tracking-wider text-indigo-700">Total Complaints</p>
+                        <p id="admin-stat-total" class="text-3xl font-extrabold text-indigo-900 mt-1">0</p>
                     </div>
-                    <div class="w-11 h-11 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center text-lg">
+                    <div class="w-11 h-11 rounded-xl bg-indigo-200/80 text-indigo-800 flex items-center justify-center text-lg">
                         <i class="fa-solid fa-layer-group"></i>
                     </div>
-                </div>
-                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex items-center justify-between">
+                </button>
+                <button type="button" onclick="setAdminStatusFilter('Pending')" id="card-filter-Pending"
+                    class="text-left bg-amber-50 hover:bg-amber-100 rounded-2xl p-5 border-2 border-amber-200 shadow-sm flex items-center justify-between transition-all">
                     <div>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-amber-600">Pending</p>
-                        <p id="admin-stat-pending" class="text-3xl font-extrabold text-slate-900 mt-1">0</p>
+                        <p class="text-xs font-bold uppercase tracking-wider text-amber-700">Pending</p>
+                        <p id="admin-stat-pending" class="text-3xl font-extrabold text-amber-900 mt-1">0</p>
                     </div>
-                    <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg">
+                    <div class="w-11 h-11 rounded-xl bg-amber-200/80 text-amber-800 flex items-center justify-center text-lg">
                         <i class="fa-solid fa-clock"></i>
                     </div>
-                </div>
-                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex items-center justify-between">
+                </button>
+                <button type="button" onclick="setAdminStatusFilter('In Progress')" id="card-filter-In Progress"
+                    class="text-left bg-blue-50 hover:bg-blue-100 rounded-2xl p-5 border-2 border-blue-200 shadow-sm flex items-center justify-between transition-all">
                     <div>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-blue-600">In Progress</p>
-                        <p id="admin-stat-progress" class="text-3xl font-extrabold text-slate-900 mt-1">0</p>
+                        <p class="text-xs font-bold uppercase tracking-wider text-blue-700">In Progress</p>
+                        <p id="admin-stat-progress" class="text-3xl font-extrabold text-blue-900 mt-1">0</p>
                     </div>
-                    <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg">
+                    <div class="w-11 h-11 rounded-xl bg-blue-200/80 text-blue-800 flex items-center justify-center text-lg">
                         <i class="fa-solid fa-gears"></i>
                     </div>
-                </div>
-                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex items-center justify-between">
+                </button>
+                <button type="button" onclick="setAdminStatusFilter('Resolved')" id="card-filter-Resolved"
+                    class="text-left bg-emerald-50 hover:bg-emerald-100 rounded-2xl p-5 border-2 border-emerald-200 shadow-sm flex items-center justify-between transition-all">
                     <div>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-emerald-600">Resolved</p>
-                        <p id="admin-stat-resolved" class="text-3xl font-extrabold text-slate-900 mt-1">0</p>
+                        <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Resolved</p>
+                        <p id="admin-stat-resolved" class="text-3xl font-extrabold text-emerald-900 mt-1">0</p>
                     </div>
-                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-200/80 text-emerald-800 flex items-center justify-center text-lg">
                         <i class="fa-solid fa-check-double"></i>
                     </div>
-                </div>
+                </button>
             </div>
 
             <!-- Filter & Search Bar -->
             <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 flex flex-col md:flex-row gap-3">
                 <div class="relative flex-1">
                     <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-                    <input type="text" id="admin-search" oninput="renderAdminComplaints()" placeholder="Search by Ticket ID, Room, Title, or Student Phone..."
+                    <input type="text" id="admin-search" oninput="renderAdminComplaints()" placeholder="Search by Ticket ID, Name, Admission No, Room, Title, or Phone..."
                         class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-600">
                 </div>
                 <div class="flex flex-col sm:flex-row gap-3">
-                    <select id="admin-filter-status" onchange="renderAdminComplaints()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-600">
+                    <select id="admin-filter-status" onchange="syncStatCardHighlight(); renderAdminComplaints()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-600">
                         <option value="All">All Statuses</option>
                         <option value="Pending">Pending</option>
                         <option value="In Progress">In Progress</option>
@@ -644,9 +613,9 @@
                         <option value="All">All Categories</option>
                         <option value="Electrical">Electrical</option>
                         <option value="Plumbing">Plumbing</option>
-                        <option value="Wi-Fi/Internet">Wi-Fi/Internet</option>
+                        <option value="Internet / Wi-Fi">Internet / Wi-Fi</option>
                         <option value="Furniture">Furniture</option>
-                        <option value="Mess/Food">Mess/Food</option>
+                        <option value="Mess / Food">Mess / Food</option>
                         <option value="Personal Problem">Personal Problem</option>
                         <option value="Other">Other</option>
                     </select>
@@ -658,6 +627,145 @@
                 <!-- Dynamically populated -->
             </div>
         </main>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODALS                                                                -->
+    <!-- ===================================================================== -->
+
+    <!-- Create Student Account Modal (with OTP Verification) -->
+    <div id="register-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeRegisterModal()">
+        <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-md w-full p-6 sm:p-7 space-y-5 fade-in" onclick="event.stopPropagation()">
+            <div class="flex items-start justify-between">
+                <div>
+                    <h3 class="text-xl font-bold text-slate-900">Create Student Account</h3>
+                    <p class="text-xs text-slate-500 mt-1">Verify your 10-digit mobile number with OTP to register.</p>
+                </div>
+                <button type="button" onclick="closeRegisterModal()" class="text-slate-400 hover:text-slate-700 p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form id="register-form" onsubmit="handleRegisterSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Full Name</label>
+                    <input type="text" id="reg-name" required placeholder="e.g. Aarav Sharma"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-600">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Admission Number</label>
+                    <input type="text" id="reg-adm" required placeholder="e.g. 2024B0101001"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-600">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Mobile Number</label>
+                    <div class="flex gap-2">
+                        <input type="tel" id="reg-phone" maxlength="10" required placeholder="9876543210"
+                            oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                            class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-600">
+                        <button type="button" id="reg-send-otp-btn" onclick="sendRegisterOtp()"
+                            class="px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold text-xs border border-indigo-200 whitespace-nowrap">
+                            Send OTP
+                        </button>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Enter 6-Digit OTP</label>
+                    <input type="text" id="reg-otp" maxlength="6" required placeholder="••••••"
+                        oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-center tracking-[0.5em] text-lg font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-600">
+                    <p id="reg-error" class="text-xs text-rose-600 mt-1.5 hidden"></p>
+                </div>
+                <button type="submit" id="reg-submit-btn" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-md transition-colors">
+                    Verify OTP &amp; Create Account
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Student Account Management Modal -->
+    <div id="account-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeAccountModal()">
+        <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-md w-full p-6 space-y-5 fade-in" onclick="event.stopPropagation()">
+            <div class="flex items-start justify-between">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">Account Management</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Update your Name or Admission Number.</p>
+                </div>
+                <button type="button" onclick="closeAccountModal()" class="text-slate-400 hover:text-slate-700 p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form onsubmit="handleUpdateProfile(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Full Name</label>
+                    <input type="text" id="edit-name" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Admission Number</label>
+                    <input type="text" id="edit-adm" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Registered Phone (Read-only)</label>
+                    <input type="text" id="edit-phone" disabled class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-100 text-slate-500 text-sm">
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition-colors">
+                    Save Changes
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Management Modal (PDF/Excel Export + Student Directory) -->
+    <div id="management-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeManagementModal()">
+        <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-4xl w-full max-h-[88vh] flex flex-col overflow-hidden fade-in" onclick="event.stopPropagation()">
+            <div class="p-6 border-b border-slate-100 flex items-center justify-between">
+                <div>
+                    <h3 class="text-xl font-bold text-slate-900">Admin Management Panel</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Export complaint logs (PDF / Excel CSV) and manage registered students.</p>
+                </div>
+                <button type="button" onclick="closeManagementModal()" class="text-slate-400 hover:text-slate-700 p-2">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-8">
+                <!-- Export Section -->
+                <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5 space-y-4">
+                    <h4 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-file-export text-indigo-600"></i> Export Complaint Logs
+                    </h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">From Date (optional)</label>
+                            <input type="date" id="export-from" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">To Date (optional)</label>
+                            <input type="date" id="export-to" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <button type="button" onclick="exportLogsCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-2">
+                            <i class="fa-solid fa-file-excel"></i> Download Excel (CSV)
+                        </button>
+                        <button type="button" onclick="exportLogsPDF()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold flex items-center gap-2">
+                            <i class="fa-solid fa-file-pdf"></i> Export PDF (Print)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Student Directory Section -->
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-users text-indigo-600"></i> Registered Students
+                        </h4>
+                        <span id="mgmt-student-count" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">0 Students</span>
+                    </div>
+                    <div id="mgmt-students-list" class="divide-y divide-slate-100 border border-slate-200 rounded-2xl overflow-hidden bg-white">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- Click-to-Enlarge Photo Modal -->
@@ -672,147 +780,56 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- JAVASCRIPT LOGIC & LOCALSTORAGE STATE                                 -->
+    <!-- JAVASCRIPT LOGIC (PRODUCTION BACKEND CONNECTED)                       -->
     <!-- ===================================================================== -->
     <script>
-        const STORAGE_KEY_COMPLAINTS = 'hostelcare_complaints_v1';
-        const STORAGE_KEY_SESSION = 'hostelcare_session_v1';
+        // Replace with your live Render backend URL after deploying backend/
+        const API_BASE = 'https://YOUR-BACKEND-URL.onrender.com';
         const MAX_PHOTO_SIZE_BYTES = 15 * 1024 * 1024; // 15 MB
+        const SESSION_KEY = 'abesit_hostel_session';
 
-        let generatedOTP = null;
-        let otpPhoneNumber = null;
-        let selectedPhotoDataUrl = null;
-        let selectedPhotoName = null;
-        // In-memory cache for large photos that exceed localStorage quota (~5MB)
-        const sessionPhotoCache = {};
+        let selectedPhotoFile = null;
+        let cachedAdminComplaints = [];
 
-        // Initial Realistic Mock Complaints
-        const DEFAULT_COMPLAINTS = [
-            {
-                id: 'HST-1042',
-                studentPhone: '9876543210',
-                category: 'Electrical',
-                floor: 'Second',
-                room: 'S-15',
-                title: 'Ceiling fan regulator sparking',
-                description: 'The speed regulator on the wall makes a buzzing sound and sparks when set to speed 3.',
-                status: 'In Progress',
-                date: '2026-12-23',
-                remarks: 'Electrician Ramesh assigned. Replacement regulator ordered.',
-                photo: null,
-                photoName: null
-            },
-            {
-                id: 'HST-1041',
-                studentPhone: '9876543210',
-                category: 'Wi-Fi/Internet',
-                floor: 'Second',
-                room: 'S-15',
-                title: 'Slow Wi-Fi on 2nd floor corridor',
-                description: 'Signal drops frequently after 8 PM making online classes difficult.',
-                status: 'Pending',
-                date: '2026-12-24',
-                remarks: '',
-                photo: null,
-                photoName: null
-            },
-            {
-                id: 'HST-1039',
-                studentPhone: '9123456789',
-                category: 'Plumbing',
-                floor: 'First',
-                room: 'F-08',
-                title: 'Leaking washbasin tap',
-                description: 'Continuous water dripping from the bathroom sink tap even when turned off tightly.',
-                status: 'Resolved',
-                date: '2026-12-21',
-                remarks: 'Washer replaced and leak tested successfully.',
-                photo: null,
-                photoName: null
-            },
-            {
-                id: 'HST-1038',
-                studentPhone: '9988776655',
-                category: 'Personal Problem',
-                floor: 'Ground',
-                room: 'G-03',
-                title: 'Roommate noise late at night',
-                description: 'Requesting warden guidance regarding loud phone calls after 11:30 PM.',
-                status: 'Pending',
-                date: '2026-12-22',
-                remarks: '',
-                photo: null,
-                photoName: null
-            }
-        ];
-
-        // --- Storage Helpers ---
-        function getComplaints() {
-            const raw = localStorage.getItem(STORAGE_KEY_COMPLAINTS);
-            let list;
-            if (!raw) {
-                try {
-                    localStorage.setItem(STORAGE_KEY_COMPLAINTS, JSON.stringify(DEFAULT_COMPLAINTS));
-                } catch {}
-                list = [...DEFAULT_COMPLAINTS];
-            } else {
-                try {
-                    list = JSON.parse(raw);
-                } catch {
-                    list = [...DEFAULT_COMPLAINTS];
-                }
-            }
-            // Merge any large photos kept in memory for the current session
-            return list.map(c => {
-                if (!c.photo && sessionPhotoCache[c.id]) {
-                    return { ...c, photo: sessionPhotoCache[c.id].dataUrl, photoName: sessionPhotoCache[c.id].name };
-                }
-                return c;
-            });
-        }
-
-        function saveComplaints(list) {
-            try {
-                localStorage.setItem(STORAGE_KEY_COMPLAINTS, JSON.stringify(list));
-            } catch (err) {
-                if (err.name === 'QuotaExceededError' || err.code === 22) {
-                    // Save complaints metadata without oversized photos so the app never breaks
-                    const lightweight = list.map(c => {
-                        if (c.photo && c.photo.length > 200000) {
-                            sessionPhotoCache[c.id] = { dataUrl: c.photo, name: c.photoName };
-                            return { ...c, photo: null };
-                        }
-                        return c;
-                    });
-                    try {
-                        localStorage.setItem(STORAGE_KEY_COMPLAINTS, JSON.stringify(lightweight));
-                    } catch {}
-                    showToast('Storage quota reached. Large photo is kept in memory for this session.', 'info');
-                }
-            }
-        }
-
+        // --- Session Helpers ---
         function getSession() {
-            try {
-                return JSON.parse(localStorage.getItem(STORAGE_KEY_SESSION));
-            } catch {
-                return null;
-            }
+            try { return JSON.parse(localStorage.getItem(SESSION_KEY)); }
+            catch { return null; }
+        }
+        function saveSession(session) {
+            if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+            else localStorage.removeItem(SESSION_KEY);
         }
 
-        function saveSession(session) {
-            if (session) {
-                localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(session));
-            } else {
-                localStorage.removeItem(STORAGE_KEY_SESSION);
+        // --- API Helper ---
+        async function apiFetch(endpoint, options = {}) {
+            const session = getSession();
+            const headers = { ...(options.headers || {}) };
+            if (session && session.token) {
+                headers['Authorization'] = `Bearer ${session.token}`;
             }
+            if (!(options.body instanceof FormData) && !headers['Content-Type']) {
+                headers['Content-Type'] = 'application/json';
+            }
+
+            const res = await fetch(`${API_BASE}${endpoint}`, { ...options, headers });
+            const data = await res.json().catch(() => ({}));
+
+            if (res.status === 401 && session) {
+                saveSession(null);
+                renderApp();
+                throw new Error(data.error || 'Session expired. Please login again.');
+            }
+            if (!res.ok) {
+                throw new Error(data.error || 'Request failed. Please try again.');
+            }
+            return data;
         }
 
         // --- Toast Notifications ---
         function showToast(message, type = 'info') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
-            
             const styles = {
                 success: 'bg-emerald-900 text-white border-emerald-700',
                 error: 'bg-rose-900 text-white border-rose-700',
@@ -825,7 +842,6 @@
                 info: 'fa-circle-info text-blue-400',
                 otp: 'fa-comment-sms text-indigo-300'
             };
-
             toast.className = `pointer-events-auto toast-enter flex items-start gap-3 p-4 rounded-2xl border shadow-xl text-sm ${styles[type] || styles.info}`;
             toast.innerHTML = `
                 <i class="fa-solid ${icons[type] || icons.info} mt-0.5 text-base"></i>
@@ -835,13 +851,21 @@
                 </button>
             `;
             container.appendChild(toast);
-
             setTimeout(() => {
                 toast.style.opacity = '0';
                 toast.style.transform = 'translateX(100%)';
                 toast.style.transition = 'all 0.3s ease';
                 setTimeout(() => toast.remove(), 300);
             }, type === 'otp' ? 7000 : 4000);
+        }
+
+        function escapeHTML(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
         }
 
         // --- Auth View Controls ---
@@ -864,66 +888,6 @@
             }
         }
 
-        function sendSimulatedOTP() {
-            const phoneInput = document.getElementById('student-phone');
-            const phoneError = document.getElementById('phone-error');
-            const phone = phoneInput.value.trim();
-
-            phoneError.classList.add('hidden');
-
-            if (!/^\d{10}$/.test(phone)) {
-                phoneError.textContent = 'Please enter a valid 10-digit mobile number.';
-                phoneError.classList.remove('hidden');
-                return;
-            }
-
-            generatedOTP = Math.floor(100000 + Math.random() * 900000).toString();
-            otpPhoneNumber = phone;
-
-            // Show inline hint banner + toast notification
-            document.getElementById('display-otp').textContent = generatedOTP;
-            document.getElementById('otp-hint-banner').classList.remove('hidden');
-            showToast(`<strong>Simulated SMS:</strong> Your ABESIT Hostel OTP for +91 ${phone} is <span class="font-mono font-bold text-indigo-200 text-base ml-1">${generatedOTP}</span>`, 'otp');
-            document.getElementById('student-otp').focus();
-        }
-
-        function autoFillOTP() {
-            if (generatedOTP) {
-                document.getElementById('student-otp').value = generatedOTP;
-            }
-        }
-
-        function handleStudentLogin(e) {
-            e.preventDefault();
-            const phone = document.getElementById('student-phone').value.trim();
-            const otp = document.getElementById('student-otp').value.trim();
-            const otpError = document.getElementById('otp-error');
-
-            otpError.classList.add('hidden');
-
-            if (!/^\d{10}$/.test(phone)) {
-                document.getElementById('phone-error').textContent = 'Please enter a valid 10-digit mobile number.';
-                document.getElementById('phone-error').classList.remove('hidden');
-                return;
-            }
-
-            if (!generatedOTP || otpPhoneNumber !== phone) {
-                otpError.textContent = 'Please click "Send OTP" first for this mobile number.';
-                otpError.classList.remove('hidden');
-                return;
-            }
-
-            if (otp !== generatedOTP) {
-                otpError.textContent = 'Invalid OTP. Please check the simulated OTP shown above.';
-                otpError.classList.remove('hidden');
-                return;
-            }
-
-            saveSession({ role: 'student', phone });
-            showToast('Welcome back! Logged in as Student.', 'success');
-            renderApp();
-        }
-
         function togglePasswordVisibility() {
             const input = document.getElementById('admin-password');
             const icon = document.getElementById('password-eye-icon');
@@ -936,88 +900,189 @@
             }
         }
 
-        function handleAdminLogin(e) {
-            e.preventDefault();
-            const id = document.getElementById('admin-id').value.trim();
-            const password = document.getElementById('admin-password').value;
-            const err = document.getElementById('admin-error');
+        // --- Create Account Modal (with OTP) ---
+        function openRegisterModal() {
+            document.getElementById('reg-error').classList.add('hidden');
+            document.getElementById('register-modal').classList.remove('hidden');
+        }
+        function closeRegisterModal() {
+            document.getElementById('register-modal').classList.add('hidden');
+        }
 
-            err.classList.add('hidden');
+        async function sendRegisterOtp() {
+            const errEl = document.getElementById('reg-error');
+            errEl.classList.add('hidden');
+            const name = document.getElementById('reg-name').value.trim();
+            const admissionNumber = document.getElementById('reg-adm').value.trim();
+            const phone = document.getElementById('reg-phone').value.trim();
 
-            if (id === 'admin@hostel' && password === 'admin123') {
-                saveSession({ role: 'admin', id });
-                showToast('Logged in to Admin Dashboard.', 'success');
-                renderApp();
-            } else {
-                err.textContent = 'Invalid Admin ID or Password. (Demo: admin@hostel / admin123)';
-                err.classList.remove('hidden');
+            if (!name || !admissionNumber || phone.length !== 10) {
+                errEl.textContent = 'Enter Name, Admission Number, and a valid 10-digit Phone Number.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            try {
+                const res = await apiFetch('/api/auth/student/register/request-otp', {
+                    method: 'POST',
+                    body: JSON.stringify({ name, admissionNumber, phone })
+                });
+                showToast(res.message || 'OTP sent to your mobile number.', 'otp');
+                document.getElementById('reg-otp').focus();
+            } catch (err) {
+                errEl.textContent = err.message;
+                errEl.classList.remove('hidden');
             }
         }
 
-        function logout() {
+        async function handleRegisterSubmit(e) {
+            e.preventDefault();
+            const errEl = document.getElementById('reg-error');
+            errEl.classList.add('hidden');
+
+            const name = document.getElementById('reg-name').value.trim();
+            const admissionNumber = document.getElementById('reg-adm').value.trim();
+            const phone = document.getElementById('reg-phone').value.trim();
+            const otp = document.getElementById('reg-otp').value.trim();
+
+            try {
+                await apiFetch('/api/auth/student/register', {
+                    method: 'POST',
+                    body: JSON.stringify({ name, admissionNumber, phone, otp })
+                });
+                showToast('Account created successfully! Please login.', 'success');
+                document.getElementById('register-form').reset();
+                closeRegisterModal();
+                document.getElementById('student-identifier').value = phone;
+            } catch (err) {
+                errEl.textContent = err.message;
+                errEl.classList.remove('hidden');
+            }
+        }
+
+        // --- Student Login ---
+        async function sendLoginOTP() {
+            const errEl = document.getElementById('login-id-error');
+            errEl.classList.add('hidden');
+            const identifier = document.getElementById('student-identifier').value.trim();
+
+            if (!identifier) {
+                errEl.textContent = 'Enter your registered Phone Number or Admission Number.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            try {
+                const res = await apiFetch('/api/auth/student/request-otp', {
+                    method: 'POST',
+                    body: JSON.stringify({ identifier })
+                });
+                showToast(res.message || 'OTP sent to your registered mobile number.', 'otp');
+                document.getElementById('student-otp').focus();
+            } catch (err) {
+                errEl.textContent = err.message;
+                errEl.classList.remove('hidden');
+            }
+        }
+
+        async function handleStudentLogin(e) {
+            e.preventDefault();
+            const errEl = document.getElementById('otp-error');
+            errEl.classList.add('hidden');
+            const identifier = document.getElementById('student-identifier').value.trim();
+            const otp = document.getElementById('student-otp').value.trim();
+
+            if (!identifier || !otp) {
+                errEl.textContent = 'Please enter your Phone/Admission Number and the 6-digit OTP.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            try {
+                const res = await apiFetch('/api/auth/student/verify-otp', {
+                    method: 'POST',
+                    body: JSON.stringify({ identifier, otp })
+                });
+                saveSession({ role: 'student', token: res.token, student: res.student });
+                document.getElementById('student-otp').value = '';
+                showToast(`Welcome, ${escapeHTML(res.student.name)}!`, 'success');
+                renderApp();
+            } catch (err) {
+                errEl.textContent = err.message;
+                errEl.classList.remove('hidden');
+            }
+        }
+
+        // --- Admin Login ---
+        async function handleAdminLogin(e) {
+            e.preventDefault();
+            const errEl = document.getElementById('admin-error');
+            errEl.classList.add('hidden');
+            const email = document.getElementById('admin-id').value.trim();
+            const password = document.getElementById('admin-password').value;
+
+            try {
+                const res = await apiFetch('/api/auth/admin/login', {
+                    method: 'POST',
+                    body: JSON.stringify({ email, password })
+                });
+                saveSession({ role: 'admin', token: res.token, admin: res.admin });
+                showToast('Logged in to Admin Dashboard.', 'success');
+                renderApp();
+            } catch (err) {
+                errEl.textContent = err.message;
+                errEl.classList.remove('hidden');
+            }
+        }
+
+        async function logout() {
+            try {
+                await apiFetch('/api/auth/logout', { method: 'POST' });
+            } catch {}
             saveSession(null);
-            generatedOTP = null;
-            otpPhoneNumber = null;
-            document.getElementById('otp-hint-banner').classList.add('hidden');
-            document.getElementById('student-otp').value = '';
-            showToast('You have been logged out safely.', 'info');
+            showToast('Logged out safely.', 'info');
             renderApp();
         }
 
-        // --- UI Badges Helpers ---
+        // --- Badges ---
         function getStatusBadge(status) {
             if (status === 'Pending') {
-                return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Pending</span>`;
+                return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Pending</span>`;
             }
             if (status === 'In Progress') {
-                return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>In Progress</span>`;
+                return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 border border-blue-200"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>In Progress</span>`;
             }
-            return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Resolved</span>`;
+            return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Resolved</span>`;
         }
 
-        // --- Media Attachment Handlers ---
+        // --- Photo Handlers ---
         function handlePhotoSelect(event) {
             const file = event.target.files[0];
             const errEl = document.getElementById('photo-error');
             errEl.classList.add('hidden');
-            errEl.textContent = '';
+            if (!file) { removeSelectedPhoto(); return; }
 
-            if (!file) {
-                removeSelectedPhoto();
-                return;
-            }
-
-            // Strictly allow image files only (reject videos and other non-images)
             if (!file.type || !file.type.startsWith('image/')) {
-                errEl.textContent = 'Invalid file type. Only photo/image files (JPG, PNG, WEBP, GIF) are allowed. Videos are not permitted.';
+                errEl.textContent = 'Only photo/image files (JPG, PNG, WEBP, GIF) are allowed.';
                 errEl.classList.remove('hidden');
-                event.target.value = '';
                 removeSelectedPhoto();
                 return;
             }
-
-            // Enforce 15 MB maximum photo size
             if (file.size > MAX_PHOTO_SIZE_BYTES) {
-                const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
-                errEl.textContent = `Photo is too large (${sizeMB} MB). Maximum allowed size is 15 MB.`;
+                errEl.textContent = `Photo is too large (${(file.size / (1024 * 1024)).toFixed(2)} MB). Max allowed is 15 MB.`;
                 errEl.classList.remove('hidden');
-                event.target.value = '';
                 removeSelectedPhoto();
                 return;
             }
 
+            selectedPhotoFile = file;
             const reader = new FileReader();
-            reader.onload = function(e) {
-                selectedPhotoDataUrl = e.target.result;
-                selectedPhotoName = file.name;
-
-                document.getElementById('photo-preview-img').src = selectedPhotoDataUrl;
+            reader.onload = (e) => {
+                document.getElementById('photo-preview-img').src = e.target.result;
                 document.getElementById('photo-preview-name').textContent = file.name;
-                const sizeLabel = file.size >= 1024 * 1024
-                    ? `${(file.size / (1024 * 1024)).toFixed(2)} MB`
+                document.getElementById('photo-preview-size').textContent = file.size >= 1048576
+                    ? `${(file.size / 1048576).toFixed(2)} MB`
                     : `${(file.size / 1024).toFixed(1)} KB`;
-                document.getElementById('photo-preview-size').textContent = sizeLabel;
-
                 document.getElementById('photo-placeholder').classList.add('hidden');
                 document.getElementById('photo-preview-wrapper').classList.remove('hidden');
             };
@@ -1025,8 +1090,7 @@
         }
 
         function removeSelectedPhoto() {
-            selectedPhotoDataUrl = null;
-            selectedPhotoName = null;
+            selectedPhotoFile = null;
             const input = document.getElementById('comp-photo');
             if (input) input.value = '';
             document.getElementById('photo-preview-img').src = '';
@@ -1035,238 +1099,392 @@
         }
 
         function openPhotoModal(src, caption = '') {
-            const modal = document.getElementById('photo-modal');
             document.getElementById('photo-modal-img').src = src;
             document.getElementById('photo-modal-caption').textContent = caption;
-            modal.classList.remove('hidden');
+            document.getElementById('photo-modal').classList.remove('hidden');
         }
-
         function closePhotoModal() {
             document.getElementById('photo-modal').classList.add('hidden');
             document.getElementById('photo-modal-img').src = '';
         }
 
-        // --- Student Dashboard Logic ---
-        function handleCreateComplaint(e) {
+        // --- Student Account Management ---
+        function openAccountModal() {
+            const session = getSession();
+            if (!session || !session.student) return;
+            document.getElementById('edit-name').value = session.student.name;
+            document.getElementById('edit-adm').value = session.student.admissionNumber;
+            document.getElementById('edit-phone').value = `+91 ${session.student.phone}`;
+            document.getElementById('account-modal').classList.remove('hidden');
+        }
+        function closeAccountModal() {
+            document.getElementById('account-modal').classList.add('hidden');
+        }
+
+        async function handleUpdateProfile(e) {
             e.preventDefault();
-            const session = getSession();
-            if (!session || session.role !== 'student') return;
-
-            const complaints = getComplaints();
-            const nextNum = 1043 + complaints.length;
-            const today = new Date().toISOString().split('T')[0];
-
-            const newComplaint = {
-                id: `HST-${nextNum}`,
-                studentPhone: session.phone,
-                category: document.getElementById('comp-category').value,
-                floor: document.getElementById('comp-floor').value,
-                room: document.getElementById('comp-room').value.trim(),
-                title: document.getElementById('comp-title').value.trim(),
-                description: document.getElementById('comp-description').value.trim(),
-                status: 'Pending',
-                date: today,
-                remarks: '',
-                photo: selectedPhotoDataUrl,
-                photoName: selectedPhotoName
-            };
-
-            if (selectedPhotoDataUrl) {
-                sessionPhotoCache[newComplaint.id] = {
-                    dataUrl: selectedPhotoDataUrl,
-                    name: selectedPhotoName
-                };
+            const name = document.getElementById('edit-name').value.trim();
+            const admissionNumber = document.getElementById('edit-adm').value.trim();
+            try {
+                const res = await apiFetch('/api/student/profile', {
+                    method: 'PUT',
+                    body: JSON.stringify({ name, admissionNumber })
+                });
+                const session = getSession();
+                session.student = res.student;
+                saveSession(session);
+                showToast('Account details updated!', 'success');
+                closeAccountModal();
+                renderStudentComplaints();
+            } catch (err) {
+                showToast(err.message, 'error');
             }
-
-            complaints.unshift(newComplaint);
-            saveComplaints(complaints);
-
-            document.getElementById('new-complaint-form').reset();
-            removeSelectedPhoto();
-            showToast(`Complaint <strong>${newComplaint.id}</strong> submitted successfully!`, 'success');
-            renderStudentComplaints();
         }
 
-        function renderStudentComplaints() {
-            const session = getSession();
-            if (!session) return;
+        // --- Student Dashboard ---
+        async function handleCreateComplaint(e) {
+            e.preventDefault();
+            const formData = new FormData();
+            formData.append('category', document.getElementById('comp-category').value);
+            formData.append('floor', document.getElementById('comp-floor').value);
+            formData.append('room', document.getElementById('comp-room').value.trim());
+            formData.append('title', document.getElementById('comp-title').value.trim());
+            formData.append('description', document.getElementById('comp-description').value.trim());
+            if (selectedPhotoFile) formData.append('photo', selectedPhotoFile);
 
-            document.getElementById('student-nav-phone').textContent = `+91 ${session.phone}`;
-            const all = getComplaints();
-            const mine = all.filter(c => c.studentPhone === session.phone);
-
-            // Update stats
-            document.getElementById('student-stat-total').textContent = mine.length;
-            document.getElementById('student-stat-pending').textContent = mine.filter(c => c.status === 'Pending').length;
-            document.getElementById('student-stat-progress').textContent = mine.filter(c => c.status === 'In Progress').length;
-            document.getElementById('student-stat-resolved').textContent = mine.filter(c => c.status === 'Resolved').length;
-            document.getElementById('student-list-count').textContent = `${mine.length} Ticket${mine.length === 1 ? '' : 's'}`;
-
-            const container = document.getElementById('student-complaints-container');
-            if (mine.length === 0) {
-                container.innerHTML = `
-                    <div class="p-10 text-center text-slate-500">
-                        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3 text-xl">
-                            <i class="fa-regular fa-folder-open"></i>
-                        </div>
-                        <p class="font-semibold text-slate-700">No complaints yet</p>
-                        <p class="text-xs mt-1">Use the form on the left to submit your first hostel complaint.</p>
-                    </div>
-                `;
-                return;
+            try {
+                const created = await apiFetch('/api/complaints', { method: 'POST', body: formData });
+                document.getElementById('new-complaint-form').reset();
+                removeSelectedPhoto();
+                showToast(`Complaint <strong>${escapeHTML(created.ticketId)}</strong> submitted!`, 'success');
+                renderStudentComplaints();
+            } catch (err) {
+                showToast(err.message, 'error');
             }
-
-            container.innerHTML = mine.map(c => `
-                <div class="p-5 hover:bg-slate-50/80 transition-colors space-y-3">
-                    <div class="flex flex-wrap items-start justify-between gap-2">
-                        <div class="space-y-1">
-                            <div class="flex items-center gap-2 flex-wrap">
-                                <span class="font-mono text-xs font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded">${c.id}</span>
-                                <span class="text-xs font-medium text-slate-500"><i class="fa-regular fa-calendar mr-1"></i>${c.date}</span>
-                            </div>
-                            <h4 class="font-bold text-slate-900 text-sm sm:text-base">${escapeHTML(c.title)}</h4>
-                        </div>
-                        ${getStatusBadge(c.status)}
-                    </div>
-                    <p class="text-sm text-slate-600 leading-relaxed">${escapeHTML(c.description)}</p>
-                    ${c.photo ? `
-                        <div class="pt-1">
-                            <img src="${c.photo}" alt="Complaint Attachment" onclick="openPhotoModal(this.src, '${escapeHTML(c.id)} — ${escapeHTML(c.photoName || 'Attached Photo')}')"
-                                class="w-28 h-20 object-cover rounded-xl border border-slate-200 cursor-zoom-in hover:opacity-90 transition-opacity shadow-sm" title="Click to enlarge photo">
-                        </div>
-                    ` : ''}
-                    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-slate-500">
-                        <span><i class="fa-solid fa-tag mr-1 text-slate-400"></i>${escapeHTML(c.category)}</span>
-                        <span><i class="fa-solid fa-door-open mr-1 text-slate-400"></i>${escapeHTML(c.floor || c.block || 'Ground')} Floor &bull; Room ${escapeHTML(c.room)}</span>
-                    </div>
-                    ${c.remarks ? `
-                        <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3 text-xs text-slate-700 flex items-start gap-2">
-                            <i class="fa-solid fa-comment-dots text-indigo-500 mt-0.5"></i>
-                            <div><span class="font-semibold text-slate-900">Admin Remarks:</span> ${escapeHTML(c.remarks)}</div>
-                        </div>
-                    ` : ''}
-                </div>
-            `).join('');
         }
 
-        // --- Admin Dashboard Logic ---
-        function renderAdminComplaints() {
-            const all = getComplaints();
+        async function renderStudentComplaints() {
+            const session = getSession();
+            if (!session || !session.student) return;
 
-            // Update stats
-            document.getElementById('admin-stat-total').textContent = all.length;
-            document.getElementById('admin-stat-pending').textContent = all.filter(c => c.status === 'Pending').length;
-            document.getElementById('admin-stat-progress').textContent = all.filter(c => c.status === 'In Progress').length;
-            document.getElementById('admin-stat-resolved').textContent = all.filter(c => c.status === 'Resolved').length;
+            document.getElementById('student-nav-name').textContent = session.student.name;
+            document.getElementById('student-nav-adm').textContent = `(${session.student.admissionNumber})`;
 
-            // Apply filters
-            const query = document.getElementById('admin-search').value.trim().toLowerCase();
-            const statusFilter = document.getElementById('admin-filter-status').value;
-            const categoryFilter = document.getElementById('admin-filter-category').value;
+            try {
+                const list = await apiFetch('/api/complaints');
+                const pendingCount = list.filter(c => c.status === 'Pending').length;
 
-            const filtered = all.filter(c => {
-                const floorVal = (c.floor || c.block || '').toLowerCase();
-                const matchesQuery = !query ||
-                    c.id.toLowerCase().includes(query) ||
-                    c.room.toLowerCase().includes(query) ||
-                    floorVal.includes(query) ||
-                    c.title.toLowerCase().includes(query) ||
-                    c.studentPhone.includes(query);
-                const matchesStatus = statusFilter === 'All' || c.status === statusFilter;
-                const matchesCategory = categoryFilter === 'All' || c.category === categoryFilter;
-                return matchesQuery && matchesStatus && matchesCategory;
-            });
+                document.getElementById('student-stat-total').textContent = list.length;
+                document.getElementById('student-stat-pending').textContent = pendingCount;
+                document.getElementById('student-stat-progress').textContent = list.filter(c => c.status === 'In Progress').length;
+                document.getElementById('student-stat-resolved').textContent = list.filter(c => c.status === 'Resolved').length;
+                document.getElementById('student-list-count').textContent = `${list.length} Ticket${list.length === 1 ? '' : 's'}`;
 
-            const container = document.getElementById('admin-complaints-container');
-            if (filtered.length === 0) {
-                container.innerHTML = `
-                    <div class="bg-white rounded-2xl border border-slate-200 p-12 text-center text-slate-500">
-                        <i class="fa-solid fa-magnifying-glass text-2xl text-slate-300 mb-3"></i>
-                        <p class="font-semibold text-slate-700">No matching complaints found</p>
-                        <p class="text-xs mt-1">Try clearing your search or changing the status/category filters.</p>
-                    </div>
-                `;
-                return;
-            }
+                const banner = document.getElementById('pending-limit-banner');
+                const submitBtn = document.getElementById('submit-complaint-btn');
+                if (pendingCount >= 3) {
+                    banner.classList.remove('hidden');
+                    submitBtn.disabled = true;
+                } else {
+                    banner.classList.add('hidden');
+                    submitBtn.disabled = false;
+                }
 
-            container.innerHTML = filtered.map(c => `
-                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 transition-all hover:border-indigo-200">
-                    <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
-                        <!-- Complaint Info -->
-                        <div class="flex-1 space-y-2.5">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="font-mono text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-100 px-2.5 py-0.5 rounded-md">${c.id}</span>
-                                ${getStatusBadge(c.status)}
-                                <span class="text-xs text-slate-500 ml-auto sm:ml-0"><i class="fa-regular fa-calendar mr-1"></i>${c.date}</span>
+                const container = document.getElementById('student-complaints-container');
+                if (list.length === 0) {
+                    container.innerHTML = `
+                        <div class="p-10 text-center text-slate-500">
+                            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3 text-xl">
+                                <i class="fa-regular fa-folder-open"></i>
                             </div>
-                            <h4 class="text-base sm:text-lg font-bold text-slate-900">${escapeHTML(c.title)}</h4>
-                            <p class="text-sm text-slate-600 leading-relaxed">${escapeHTML(c.description)}</p>
-                            ${c.photo ? `
-                                <div class="pt-1">
-                                    <img src="${c.photo}" alt="Complaint Attachment" onclick="openPhotoModal(this.src, '${escapeHTML(c.id)} — ${escapeHTML(c.photoName || 'Attached Photo')}')"
-                                        class="w-32 h-24 object-cover rounded-xl border border-slate-200 cursor-zoom-in hover:opacity-90 transition-opacity shadow-sm" title="Click to enlarge photo">
+                            <p class="font-semibold text-slate-700">No complaints yet</p>
+                            <p class="text-xs mt-1">Use the form on the left to submit your first hostel complaint.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = list.map(c => `
+                    <div class="p-5 hover:bg-slate-50/80 transition-colors space-y-3">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div class="space-y-1">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="font-mono text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-md">${escapeHTML(c.ticketId)}</span>
+                                    <span class="text-xs font-medium text-slate-500"><i class="fa-regular fa-calendar mr-1"></i>${escapeHTML(c.submittedDate)} &bull; ${escapeHTML(c.submittedTime)}</span>
                                 </div>
-                            ` : ''}
-                            <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5 pt-1 text-xs font-medium text-slate-500">
-                                <span><i class="fa-solid fa-tag mr-1.5 text-slate-400"></i>${escapeHTML(c.category)}</span>
-                                <span><i class="fa-solid fa-door-open mr-1.5 text-slate-400"></i>${escapeHTML(c.floor || c.block || 'Ground')} Floor &bull; Room ${escapeHTML(c.room)}</span>
-                                <span><i class="fa-solid fa-phone mr-1.5 text-slate-400"></i>+91 ${escapeHTML(c.studentPhone)}</span>
+                                <h4 class="font-bold text-slate-900 text-sm sm:text-base">${escapeHTML(c.title)}</h4>
                             </div>
+                            ${getStatusBadge(c.status)}
                         </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">${escapeHTML(c.description)}</p>
+                        ${c.photoPath ? `
+                            <div class="pt-1">
+                                <img src="${API_BASE}${c.photoPath}" alt="Complaint Photo" onclick="openPhotoModal(this.src, '${escapeHTML(c.ticketId)}')"
+                                    class="w-28 h-20 object-cover rounded-xl border border-slate-200 cursor-zoom-in hover:opacity-90 transition-opacity shadow-sm">
+                            </div>
+                        ` : ''}
+                        <div class="flex flex-wrap items-center gap-2 pt-1 text-xs font-semibold">
+                            <span class="px-2.5 py-1 rounded-full bg-purple-50 text-purple-700 border border-purple-200"><i class="fa-solid fa-tag mr-1"></i>${escapeHTML(c.category)}</span>
+                            <span class="px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200"><i class="fa-solid fa-layer-group mr-1"></i>${escapeHTML(c.floor)} Floor</span>
+                            <span class="px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200"><i class="fa-solid fa-door-open mr-1"></i>Room ${escapeHTML(c.room)}</span>
+                        </div>
+                        ${c.remarks ? `
+                            <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3 text-xs text-slate-700 flex items-start gap-2">
+                                <i class="fa-solid fa-comment-dots text-indigo-500 mt-0.5"></i>
+                                <div><span class="font-semibold text-slate-900">Admin Remarks:</span> ${escapeHTML(c.remarks)}</div>
+                            </div>
+                        ` : ''}
+                    </div>
+                `).join('');
+            } catch (err) {
+                showToast(err.message, 'error');
+            }
+        }
 
-                        <!-- Admin Action Panel -->
-                        <div class="w-full lg:w-80 bg-slate-50 rounded-2xl p-4 border border-slate-200/70 space-y-3 shrink-0">
-                            <div>
-                                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Update Status</label>
-                                <select id="status-${c.id}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-600">
-                                    <option value="Pending" ${c.status === 'Pending' ? 'selected' : ''}>Pending</option>
-                                    <option value="In Progress" ${c.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
-                                    <option value="Resolved" ${c.status === 'Resolved' ? 'selected' : ''}>Resolved</option>
-                                </select>
+        // --- Admin Dashboard ---
+        function setAdminStatusFilter(status) {
+            document.getElementById('admin-filter-status').value = status;
+            syncStatCardHighlight();
+            renderAdminComplaints();
+        }
+
+        function syncStatCardHighlight() {
+            const current = document.getElementById('admin-filter-status').value;
+            ['All', 'Pending', 'In Progress', 'Resolved'].forEach(s => {
+                const el = document.getElementById(`card-filter-${s}`);
+                if (!el) return;
+                el.classList.toggle('ring-2', s === current);
+                el.classList.toggle('ring-offset-1', s === current);
+                el.classList.toggle('ring-indigo-500', s === current && s === 'All');
+                el.classList.toggle('ring-amber-500', s === current && s === 'Pending');
+                el.classList.toggle('ring-blue-500', s === current && s === 'In Progress');
+                el.classList.toggle('ring-emerald-500', s === current && s === 'Resolved');
+            });
+        }
+
+        async function renderAdminComplaints() {
+            const session = getSession();
+            if (!session || session.role !== 'admin') return;
+            document.getElementById('admin-nav-email').textContent = session.admin?.email || 'admin@hostel';
+
+            try {
+                const all = await apiFetch('/api/complaints');
+                cachedAdminComplaints = all;
+
+                document.getElementById('admin-stat-total').textContent = all.length;
+                document.getElementById('admin-stat-pending').textContent = all.filter(c => c.status === 'Pending').length;
+                document.getElementById('admin-stat-progress').textContent = all.filter(c => c.status === 'In Progress').length;
+                document.getElementById('admin-stat-resolved').textContent = all.filter(c => c.status === 'Resolved').length;
+
+                const query = document.getElementById('admin-search').value.trim().toLowerCase();
+                const statusFilter = document.getElementById('admin-filter-status').value;
+                const categoryFilter = document.getElementById('admin-filter-category').value;
+
+                const filtered = all.filter(c => {
+                    const matchesQuery = !query ||
+                        c.ticketId.toLowerCase().includes(query) ||
+                        c.studentName.toLowerCase().includes(query) ||
+                        c.admissionNumber.toLowerCase().includes(query) ||
+                        c.room.toLowerCase().includes(query) ||
+                        c.floor.toLowerCase().includes(query) ||
+                        c.title.toLowerCase().includes(query) ||
+                        c.studentPhone.includes(query);
+                    const matchesStatus = statusFilter === 'All' || c.status === statusFilter;
+                    const matchesCategory = categoryFilter === 'All' || c.category === categoryFilter;
+                    return matchesQuery && matchesStatus && matchesCategory;
+                });
+
+                const container = document.getElementById('admin-complaints-container');
+                if (filtered.length === 0) {
+                    container.innerHTML = `
+                        <div class="bg-white rounded-2xl border border-slate-200 p-12 text-center text-slate-500">
+                            <i class="fa-solid fa-magnifying-glass text-2xl text-slate-300 mb-3"></i>
+                            <p class="font-semibold text-slate-700">No matching complaints found</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = filtered.map(c => `
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 transition-all hover:border-indigo-200">
+                        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+                            <div class="flex-1 space-y-2.5">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="font-mono text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-md">${escapeHTML(c.ticketId)}</span>
+                                    <span class="text-xs font-bold text-slate-900 bg-slate-100 border border-slate-200 px-2.5 py-0.5 rounded-md"><i class="fa-solid fa-user mr-1 text-slate-500"></i>${escapeHTML(c.studentName)}</span>
+                                    <span class="text-xs font-bold text-violet-700 bg-violet-50 border border-violet-200 px-2.5 py-0.5 rounded-md">${escapeHTML(c.admissionNumber)}</span>
+                                    ${getStatusBadge(c.status)}
+                                    <span class="text-xs text-slate-500 font-medium"><i class="fa-regular fa-calendar mr-1"></i>${escapeHTML(c.submittedDate)} &bull; <i class="fa-regular fa-clock ml-1 mr-1"></i>${escapeHTML(c.submittedTime)}</span>
+                                </div>
+                                <h4 class="text-base sm:text-lg font-bold text-slate-900">${escapeHTML(c.title)}</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed">${escapeHTML(c.description)}</p>
+                                ${c.photoPath ? `
+                                    <div class="pt-1">
+                                        <img src="${API_BASE}${c.photoPath}" alt="Complaint Attachment" onclick="openPhotoModal(this.src, '${escapeHTML(c.ticketId)}')"
+                                            class="w-32 h-24 object-cover rounded-xl border border-slate-200 cursor-zoom-in hover:opacity-90 transition-opacity shadow-sm">
+                                    </div>
+                                ` : ''}
+                                <div class="flex flex-wrap items-center gap-2 pt-1 text-xs font-semibold">
+                                    <span class="px-2.5 py-1 rounded-full bg-purple-50 text-purple-700 border border-purple-200"><i class="fa-solid fa-tag mr-1"></i>${escapeHTML(c.category)}</span>
+                                    <span class="px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200"><i class="fa-solid fa-layer-group mr-1"></i>${escapeHTML(c.floor)} Floor</span>
+                                    <span class="px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200"><i class="fa-solid fa-door-open mr-1"></i>Room ${escapeHTML(c.room)}</span>
+                                    <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200"><i class="fa-solid fa-phone mr-1"></i>+91 ${escapeHTML(c.studentPhone)}</span>
+                                </div>
                             </div>
-                            <div>
-                                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Admin Remarks</label>
-                                <textarea id="remarks-${c.id}" rows="2" placeholder="Add resolution note or technician update..."
-                                    class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-600 resize-none">${escapeHTML(c.remarks || '')}</textarea>
+
+                            <div class="w-full lg:w-80 bg-slate-50 rounded-2xl p-4 border border-slate-200/70 space-y-3 shrink-0">
+                                <div>
+                                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Update Status</label>
+                                    <select id="status-${c._id}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+                                        <option value="Pending" ${c.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                                        <option value="In Progress" ${c.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                                        <option value="Resolved" ${c.status === 'Resolved' ? 'selected' : ''}>Resolved</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Admin Remarks</label>
+                                    <textarea id="remarks-${c._id}" rows="2" placeholder="Add resolution note or technician update..."
+                                        class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40 resize-none">${escapeHTML(c.remarks || '')}</textarea>
+                                </div>
+                                <button onclick="updateComplaint('${c._id}', '${escapeHTML(c.ticketId)}')" class="w-full py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-floppy-disk"></i> Save Update
+                                </button>
                             </div>
-                            <button onclick="updateComplaint('${c.id}')" class="w-full py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
-                                <i class="fa-solid fa-floppy-disk"></i> Save Update
-                            </button>
                         </div>
                     </div>
-                </div>
-            `).join('');
+                `).join('');
+            } catch (err) {
+                showToast(err.message, 'error');
+            }
         }
 
-        function updateComplaint(id) {
-            const list = getComplaints();
-            const idx = list.findIndex(c => c.id === id);
-            if (idx === -1) return;
-
-            const newStatus = document.getElementById(`status-${id}`).value;
-            const newRemarks = document.getElementById(`remarks-${id}`).value.trim();
-
-            list[idx].status = newStatus;
-            list[idx].remarks = newRemarks;
-            saveComplaints(list);
-
-            showToast(`Updated <strong>${id}</strong> to <em>${newStatus}</em>.`, 'success');
-            renderAdminComplaints();
+        async function updateComplaint(id, ticketId) {
+            const status = document.getElementById(`status-${id}`).value;
+            const remarks = document.getElementById(`remarks-${id}`).value.trim();
+            try {
+                await apiFetch(`/api/complaints/${id}`, {
+                    method: 'PATCH',
+                    body: JSON.stringify({ status, remarks })
+                });
+                showToast(`Updated <strong>${escapeHTML(ticketId)}</strong> to <em>${escapeHTML(status)}</em>.`, 'success');
+                renderAdminComplaints();
+            } catch (err) {
+                showToast(err.message, 'error');
+            }
         }
 
-        function resetDemoData() {
-            localStorage.setItem(STORAGE_KEY_COMPLAINTS, JSON.stringify(DEFAULT_COMPLAINTS));
-            showToast('Demo complaints have been restored.', 'info');
-            renderAdminComplaints();
+        // --- Admin Management Modal ---
+        function openManagementModal() {
+            document.getElementById('management-modal').classList.remove('hidden');
+            loadStudentsDirectory();
+        }
+        function closeManagementModal() {
+            document.getElementById('management-modal').classList.add('hidden');
         }
 
-        function escapeHTML(str) {
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
+        async function loadStudentsDirectory() {
+            try {
+                const students = await apiFetch('/api/admin/students');
+                document.getElementById('mgmt-student-count').textContent = `${students.length} Student${students.length === 1 ? '' : 's'}`;
+                const list = document.getElementById('mgmt-students-list');
+                if (students.length === 0) {
+                    list.innerHTML = `<div class="p-6 text-center text-xs text-slate-500">No registered students yet.</div>`;
+                    return;
+                }
+                list.innerHTML = students.map(s => `
+                    <div class="p-4 flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <p class="text-sm font-bold text-slate-900">${escapeHTML(s.name)} <span class="text-xs font-semibold text-indigo-600 ml-1">(${escapeHTML(s.admissionNumber)})</span></p>
+                            <p class="text-xs text-slate-500"><i class="fa-solid fa-phone mr-1"></i>+91 ${escapeHTML(s.phone)}</p>
+                        </div>
+                        <button onclick="deleteStudentAccount('${s._id}', '${escapeHTML(s.name)}')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 text-xs font-semibold transition-colors">
+                            <i class="fa-solid fa-trash-can mr-1"></i> Delete
+                        </button>
+                    </div>
+                `).join('');
+            } catch (err) {
+                showToast(err.message, 'error');
+            }
+        }
+
+        async function deleteStudentAccount(id, name) {
+            try {
+                await apiFetch(`/api/admin/students/${id}`, { method: 'DELETE' });
+                showToast(`Deleted student account: ${escapeHTML(name)}`, 'info');
+                loadStudentsDirectory();
+            } catch (err) {
+                showToast(err.message, 'error');
+            }
+        }
+
+        function getFilteredExportRows() {
+            const from = document.getElementById('export-from').value;
+            const to = document.getElementById('export-to').value;
+            return cachedAdminComplaints.filter(c => {
+                if (from && c.submittedDate < from) return false;
+                if (to && c.submittedDate > to) return false;
+                return true;
+            });
+        }
+
+        function exportLogsCSV() {
+            const rows = getFilteredExportRows();
+            if (rows.length === 0) { showToast('No complaints found for selected date range.', 'info'); return; }
+            const headers = ['Ticket ID', 'Date', 'Time', 'Student Name', 'Admission No', 'Phone', 'Category', 'Floor', 'Room', 'Status', 'Title', 'Description', 'Remarks'];
+            const csv = [
+                headers.join(','),
+                ...rows.map(c => [
+                    c.ticketId, c.submittedDate, c.submittedTime, c.studentName, c.admissionNumber,
+                    c.studentPhone, c.category, c.floor, c.room, c.status, c.title, c.description, c.remarks || ''
+                ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','))
+            ].join('\n');
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `ABESIT_Hostel_Complaints_${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Excel (CSV) log downloaded!', 'success');
+        }
+
+        function exportLogsPDF() {
+            const rows = getFilteredExportRows();
+            if (rows.length === 0) { showToast('No complaints found for selected date range.', 'info'); return; }
+            const win = window.open('', '_blank');
+            if (!win) { showToast('Please allow pop-ups to export PDF.', 'error'); return; }
+            win.document.write(`
+                <html><head><title>ABESIT Hostel Complaint Log</title>
+                <style>
+                    body { font-family: Arial, sans-serif; padding: 20px; font-size: 11px; }
+                    h2 { margin-bottom: 4px; color: #133457; }
+                    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+                    th, td { border: 1px solid #cbd5e1; padding: 6px; text-align: left; }
+                    th { background: #f1f5f9; }
+                </style></head><body>
+                <h2>ABESIT Hostel Maintenance Portal - Complaint Log</h2>
+                <p>Total Records: ${rows.length}</p>
+                <table>
+                    <thead><tr><th>Ticket ID</th><th>Date & Time</th><th>Student</th><th>Admission No</th><th>Category</th><th>Floor / Room</th><th>Status</th><th>Title</th><th>Remarks</th></tr></thead>
+                    <tbody>
+                        ${rows.map(c => `<tr>
+                            <td>${escapeHTML(c.ticketId)}</td>
+                            <td>${escapeHTML(c.submittedDate)} ${escapeHTML(c.submittedTime)}</td>
+                            <td>${escapeHTML(c.studentName)}</td>
+                            <td>${escapeHTML(c.admissionNumber)}</td>
+                            <td>${escapeHTML(c.category)}</td>
+                            <td>${escapeHTML(c.floor)} / ${escapeHTML(c.room)}</td>
+                            <td>${escapeHTML(c.status)}</td>
+                            <td>${escapeHTML(c.title)}</td>
+                            <td>${escapeHTML(c.remarks || '')}</td>
+                        </tr>`).join('')}
+                    </tbody>
+                </table>
+                <script>window.onload = function() { window.print(); }<\/script>
+                </body></html>
+            `);
+            win.document.close();
         }
 
         // --- App Router ---
@@ -1280,18 +1498,18 @@
             studentView.classList.add('hidden');
             adminView.classList.add('hidden');
 
-            if (!session) {
+            if (!session || !session.token) {
                 authView.classList.remove('hidden');
             } else if (session.role === 'student') {
                 studentView.classList.remove('hidden');
                 renderStudentComplaints();
             } else if (session.role === 'admin') {
                 adminView.classList.remove('hidden');
+                syncStatCardHighlight();
                 renderAdminComplaints();
             }
         }
 
-        // Initialize on load
         window.addEventListener('DOMContentLoaded', renderApp);
     </script>
 </body>
