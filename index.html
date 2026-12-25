@@ -51,7 +51,12 @@
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
 
-    <!-- Toast Notification Container -->
+    <!-- Toast Notification Container (z-[100] so it always stays ABOVE all modals) -->
+    <div id="toast-container" class="fixed top-5 right-5 z-[100] flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Invisible reCAPTCHA container required by Firebase Phone Auth -->
+    <div id="recaptcha-container"></div>
+
     <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
     <!-- ===================================================================== -->
@@ -161,37 +166,43 @@
                         <form id="student-login-form" onsubmit="handleStudentLogin(event)" class="space-y-5">
                             <div>
                                 <h3 class="text-xl font-bold text-slate-900">Student Portal</h3>
-                                <p class="text-sm text-slate-500 mt-1">Sign in using your Phone Number or Admission Number and OTP.</p>
+                                <p class="text-sm text-slate-500 mt-1">Sign in using your Email, Phone Number, or Admission Number and Password.</p>
                             </div>
 
                             <div>
-                                <label for="student-identifier" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Phone Number OR Admission Number</label>
-                                <div class="flex gap-2">
-                                    <div class="relative flex-1">
-                                        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
-                                            <i class="fa-solid fa-id-card text-sm"></i>
-                                        </span>
-                                        <input type="text" id="student-identifier" placeholder="9876543210 or 2024B0101001"
-                                            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-600 transition-all">
-                                    </div>
-                                    <button type="button" id="send-otp-btn" onclick="sendLoginOTP()"
-                                        class="px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold text-sm border border-indigo-200/80 transition-colors whitespace-nowrap">
-                                        Send OTP
-                                    </button>
+                                <label for="student-identifier" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Email / Phone Number / Admission Number</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                                        <i class="fa-solid fa-id-card text-sm"></i>
+                                    </span>
+                                    <input type="text" id="student-identifier" required placeholder="student@email.com, 9876543210 or 2026CSAI123"
+                                        class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-600 transition-all">
                                 </div>
                                 <p id="login-id-error" class="text-xs text-rose-600 mt-1.5 hidden"></p>
                             </div>
 
-                            <div id="otp-section" class="space-y-2">
-                                <label for="student-otp" class="block text-xs font-semibold uppercase tracking-wider text-slate-600">Enter 6-Digit OTP</label>
-                                <input type="text" id="student-otp" maxlength="6" placeholder="••••••"
-                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-center tracking-[0.5em] text-lg font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-600 transition-all"
-                                    oninput="this.value = this.value.replace(/[^0-9]/g, '')">
-                                <p id="otp-error" class="text-xs text-rose-600 hidden"></p>
+                            <div>
+                                <label for="student-password" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Password</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                                        <i class="fa-solid fa-lock text-sm"></i>
+                                    </span>
+                                    <input type="password" id="student-password" required placeholder="••••••••"
+                                        class="w-full pl-10 pr-11 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-600 transition-all">
+                                    <button type="button" onclick="toggleStudentPasswordVisibility()" class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 hover:text-slate-700" title="Show/Hide Password">
+                                        <i id="student-password-eye-icon" class="fa-solid fa-eye text-sm"></i>
+                                    </button>
+                                </div>
+                                <div class="flex items-center justify-between mt-1.5">
+                                    <p id="login-password-error" class="text-xs text-rose-600 hidden"></p>
+                                    <button type="button" onclick="openForgotPasswordModal()" class="ml-auto text-xs font-semibold text-rose-600 hover:text-rose-700 hover:underline transition-colors">
+                                        Forgot Password?
+                                    </button>
+                                </div>
                             </div>
 
                             <button type="submit" id="student-login-submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-semibold text-sm shadow-lg shadow-indigo-500/25 transition-all flex items-center justify-center gap-2">
-                                <span>Verify &amp; Login</span>
+                                <span>Login</span>
                                 <i class="fa-solid fa-arrow-right text-xs"></i>
                             </button>
 
@@ -667,6 +678,11 @@
                             Send OTP
                         </button>
                     </div>
+                    <!-- Green OTP Sent Success Box directly below mobile number -->
+                    <div id="reg-otp-success" class="hidden mt-2 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
+                        <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                        <span id="reg-otp-success-text">OTP sent successfully!</span>
+                    </div>
                 </div>
                 <div>
                     <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Enter 6-Digit OTP</label>
@@ -676,221 +692,145 @@
                     <p id="reg-error" class="text-xs text-rose-600 mt-1.5 hidden"></p>
                 </div>
                 <button type="submit" id="reg-submit-btn" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-md transition-colors">
-                    Verify OTP &amp; Create Account
+                    Verify Phone &amp; Continue <i class="fa-solid fa-arrow-right ml-1"></i>
                 </button>
             </form>
         </div>
     </div>
 
-    <!-- Student Account Management Modal -->
-    <div id="account-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeAccountModal()">
-        <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-md w-full p-6 space-y-5 fade-in" onclick="event.stopPropagation()">
+    <!-- Step 2: Set Email & Password + Email Verification Modal -->
+    <div id="register-step2-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeRegisterStep2Modal()">
+        <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-md w-full p-6 sm:p-7 space-y-5 fade-in" onclick="event.stopPropagation()">
             <div class="flex items-start justify-between">
                 <div>
-                    <h3 class="text-lg font-bold text-slate-900">Account Management</h3>
-                    <p class="text-xs text-slate-500 mt-0.5">Update your Name or Admission Number.</p>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 mb-1.5">
+                        <i class="fa-solid fa-circle-check"></i> Step 2 of 2 &bull; Phone Verified
+                    </span>
+                    <h3 class="text-xl font-bold text-slate-900">Set Email &amp; Password</h3>
+                    <p class="text-xs text-slate-500 mt-1">Verify your email to finish creating your account in the database.</p>
                 </div>
-                <button type="button" onclick="closeAccountModal()" class="text-slate-400 hover:text-slate-700 p-1">
+                <button type="button" onclick="closeRegisterStep2Modal()" class="text-slate-400 hover:text-slate-700 p-1">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
-            <form onsubmit="handleUpdateProfile(event)" class="space-y-4">
+            <form id="register-step2-form" onsubmit="handleFinalizeAccount(event)" class="space-y-4">
                 <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Full Name</label>
-                    <input type="text" id="edit-name" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Email Address</label>
+                    <input type="email" id="reg-email" required placeholder="student@example.com"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-600">
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Admission Number</label>
-                    <input type="text" id="edit-adm" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Create Password</label>
+                    <input type="password" id="reg-password" required minlength="6" placeholder="Min. 6 characters"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-600">
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Registered Phone (Read-only)</label>
-                    <input type="text" id="edit-phone" disabled class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-100 text-slate-500 text-sm">
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Confirm Password</label>
+                    <input type="password" id="reg-confirm-password" required minlength="6" placeholder="Re-enter password"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-600">
                 </div>
-                <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition-colors">
-                    Save Changes
+
+                <!-- Green Email Verification Sent Box -->
+                <div id="reg-email-sent-box" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-start gap-2">
+                    <i class="fa-solid fa-envelope-circle-check text-emerald-600 mt-0.5"></i>
+                    <span id="reg-email-sent-text">Verification link sent to your email! Open your inbox, click the link, then click "I've Verified — Create Account" below.</span>
+                </div>
+
+                <p id="reg-step2-error" class="text-xs text-rose-600 hidden"></p>
+
+                <button type="button" id="reg-send-email-btn" onclick="sendEmailVerificationForSignup()"
+                    class="w-full py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold text-sm border border-indigo-200 transition-colors">
+                    Send Verification Email
+                </button>
+                <button type="submit" id="reg-finalize-btn" disabled
+                    class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold text-sm shadow-md transition-colors">
+                    I've Verified — Create Account
                 </button>
             </form>
         </div>
     </div>
 
-    <!-- Admin Management Modal (PDF/Excel Export + Student Directory) -->
-    <div id="management-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeManagementModal()">
-        <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-4xl w-full max-h-[88vh] flex flex-col overflow-hidden fade-in" onclick="event.stopPropagation()">
-            <div class="p-6 border-b border-slate-100 flex items-center justify-between">
+    <!-- Forgot Password Modal -->
+    <div id="forgot-password-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeForgotPasswordModal()">
+        <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-md w-full p-6 sm:p-7 space-y-5 fade-in" onclick="event.stopPropagation()">
+            <div class="flex items-start justify-between">
                 <div>
-                    <h3 class="text-xl font-bold text-slate-900">Admin Management Panel</h3>
-                    <p class="text-xs text-slate-500 mt-0.5">Export complaint logs (PDF / Excel CSV) and manage registered students.</p>
+                    <h3 class="text-xl font-bold text-slate-900">Reset Password</h3>
+                    <p class="text-xs text-slate-500 mt-1">Enter your registered email address to receive a password reset link.</p>
                 </div>
-                <button type="button" onclick="closeManagementModal()" class="text-slate-400 hover:text-slate-700 p-2">
-                    <i class="fa-solid fa-xmark text-xl"></i>
+                <button type="button" onclick="closeForgotPasswordModal()" class="text-slate-400 hover:text-slate-700 p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
-            <div class="p-6 overflow-y-auto space-y-8">
-                <!-- Export Section -->
-                <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5 space-y-4">
-                    <h4 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-                        <i class="fa-solid fa-file-export text-indigo-600"></i> Export Complaint Logs
-                    </h4>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">From Date (optional)</label>
-                            <input type="date" id="export-from" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">To Date (optional)</label>
-                            <input type="date" id="export-to" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-                        </div>
-                    </div>
-                    <div class="flex flex-wrap gap-3">
-                        <button type="button" onclick="exportLogsCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-2">
-                            <i class="fa-solid fa-file-excel"></i> Download Excel (CSV)
-                        </button>
-                        <button type="button" onclick="exportLogsPDF()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold flex items-center gap-2">
-                            <i class="fa-solid fa-file-pdf"></i> Export PDF (Print)
-                        </button>
-                    </div>
+            <form onsubmit="handleForgotPasswordSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Registered Email</label>
+                    <input type="email" id="forgot-email" required placeholder="student@example.com"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500/40 focus:border-rose-600">
                 </div>
-
-                <!-- Student Directory Section -->
-                <div class="space-y-3">
-                    <div class="flex items-center justify-between">
-                        <h4 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-                            <i class="fa-solid fa-users text-indigo-600"></i> Registered Students
-                        </h4>
-                        <span id="mgmt-student-count" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">0 Students</span>
-                    </div>
-                    <div id="mgmt-students-list" class="divide-y divide-slate-100 border border-slate-200 rounded-2xl overflow-hidden bg-white">
-                        <!-- Dynamically populated -->
-                    </div>
+                <div id="forgot-success-box" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
+                    <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                    <span>Password reset link sent! Check your email inbox.</span>
                 </div>
-            </div>
+                <p id="forgot-error" class="text-xs text-rose-600 hidden"></p>
+                <button type="submit" id="forgot-submit-btn" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm shadow-md transition-colors">
+                    Send Reset Link
+                </button>
+            </form>
         </div>
     </div>
 
-    <!-- Click-to-Enlarge Photo Modal -->
-    <div id="photo-modal" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closePhotoModal()">
-        <div class="relative max-w-4xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
-            <button type="button" onclick="closePhotoModal()" class="absolute -top-11 right-0 text-white/90 hover:text-white text-sm font-semibold flex items-center gap-1.5 bg-slate-800/80 px-3 py-1.5 rounded-full">
-                <i class="fa-solid fa-xmark"></i> Close
-            </button>
-            <img id="photo-modal-img" src="" alt="Enlarged Complaint Photo" class="max-h-[82vh] w-auto max-w-full rounded-2xl shadow-2xl border border-white/10 object-contain bg-slate-950">
-            <p id="photo-modal-caption" class="text-xs text-slate-200 mt-3 font-medium"></p>
-        </div>
-    </div>
+    <!-- Complete Firebase Auth & Firestore Logic for 2-Step Registration, Password Login & Forgot Password -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import {
+            getAuth,
+            RecaptchaVerifier,
+            signInWithPhoneNumber,
+            createUserWithEmailAndPassword,
+            sendEmailVerification,
+            signInWithEmailAndPassword,
+            sendPasswordResetEmail,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import {
+            getFirestore,
+            collection,
+            doc,
+            setDoc,
+            getDocs,
+            query,
+            where
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    <!-- ===================================================================== -->
-    <!-- JAVASCRIPT LOGIC (PRODUCTION BACKEND CONNECTED)                       -->
-    <!-- ===================================================================== -->
-    <script>
-        // Replace with your live Render backend URL after deploying backend/
-        const API_BASE = 'https://hostel-complaint-system-bibe.onrender.com';
-        const MAX_PHOTO_SIZE_BYTES = 15 * 1024 * 1024; // 15 MB
-        const SESSION_KEY = 'abesit_hostel_session';
+        // Paste your 6-line firebaseConfig from Firebase Console here
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
 
-        let selectedPhotoFile = null;
-        let cachedAdminComplaints = [];
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
 
-        // --- Session Helpers ---
-        function getSession() {
-            try { return JSON.parse(localStorage.getItem(SESSION_KEY)); }
-            catch { return null; }
-        }
-        function saveSession(session) {
-            if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-            else localStorage.removeItem(SESSION_KEY);
-        }
+        let pendingRegistration = null;
+        let registerConfirmationResult = null;
+        let recaptchaVerifier = null;
 
-        // --- API Helper ---
-        async function apiFetch(endpoint, options = {}) {
-            const session = getSession();
-            const headers = { ...(options.headers || {}) };
-            if (session && session.token) {
-                headers['Authorization'] = `Bearer ${session.token}`;
+        function ensureRecaptcha() {
+            if (!recaptchaVerifier) {
+                recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', { size: 'invisible' });
             }
-            if (!(options.body instanceof FormData) && !headers['Content-Type']) {
-                headers['Content-Type'] = 'application/json';
-            }
-
-            const res = await fetch(`${API_BASE}${endpoint}`, { ...options, headers });
-            const data = await res.json().catch(() => ({}));
-
-            if (res.status === 401 && session) {
-                saveSession(null);
-                renderApp();
-                throw new Error(data.error || 'Session expired. Please login again.');
-            }
-            if (!res.ok) {
-                throw new Error(data.error || 'Request failed. Please try again.');
-            }
-            return data;
+            return recaptchaVerifier;
         }
 
-        // --- Toast Notifications ---
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            const styles = {
-                success: 'bg-emerald-900 text-white border-emerald-700',
-                error: 'bg-rose-900 text-white border-rose-700',
-                info: 'bg-slate-900 text-white border-slate-700',
-                otp: 'bg-indigo-900 text-white border-indigo-600'
-            };
-            const icons = {
-                success: 'fa-circle-check text-emerald-400',
-                error: 'fa-circle-exclamation text-rose-400',
-                info: 'fa-circle-info text-blue-400',
-                otp: 'fa-comment-sms text-indigo-300'
-            };
-            toast.className = `pointer-events-auto toast-enter flex items-start gap-3 p-4 rounded-2xl border shadow-xl text-sm ${styles[type] || styles.info}`;
-            toast.innerHTML = `
-                <i class="fa-solid ${icons[type] || icons.info} mt-0.5 text-base"></i>
-                <div class="flex-1 leading-snug">${message}</div>
-                <button onclick="this.parentElement.remove()" class="text-white/60 hover:text-white ml-2">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            `;
-            container.appendChild(toast);
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.transform = 'translateX(100%)';
-                toast.style.transition = 'all 0.3s ease';
-                setTimeout(() => toast.remove(), 300);
-            }, type === 'otp' ? 7000 : 4000);
-        }
-
-        function escapeHTML(str) {
-            return String(str || '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
-        }
-
-        // --- Auth View Controls ---
-        function switchLoginTab(tab) {
-            const studentTab = document.getElementById('tab-student');
-            const adminTab = document.getElementById('tab-admin');
-            const studentForm = document.getElementById('student-login-form');
-            const adminForm = document.getElementById('admin-login-form');
-
-            if (tab === 'student') {
-                studentTab.className = 'flex-1 py-2.5 px-4 rounded-2xl text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 bg-white text-indigo-700 shadow-sm';
-                adminTab.className = 'flex-1 py-2.5 px-4 rounded-2xl text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900';
-                studentForm.classList.remove('hidden');
-                adminForm.classList.add('hidden');
-            } else {
-                adminTab.className = 'flex-1 py-2.5 px-4 rounded-2xl text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 bg-white text-indigo-700 shadow-sm';
-                studentTab.className = 'flex-1 py-2.5 px-4 rounded-2xl text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900';
-                adminForm.classList.remove('hidden');
-                studentForm.classList.add('hidden');
-            }
-        }
-
-        function togglePasswordVisibility() {
-            const input = document.getElementById('admin-password');
-            const icon = document.getElementById('password-eye-icon');
+        window.toggleStudentPasswordVisibility = () => {
+            const input = document.getElementById('student-password');
+            const icon = document.getElementById('student-password-eye-icon');
             if (input.type === 'password') {
                 input.type = 'text';
                 icon.classList.replace('fa-eye', 'fa-eye-slash');
@@ -898,619 +838,210 @@
                 input.type = 'password';
                 icon.classList.replace('fa-eye-slash', 'fa-eye');
             }
-        }
+        };
 
-        // --- Create Account Modal (with OTP) ---
-        function openRegisterModal() {
-            document.getElementById('reg-error').classList.add('hidden');
+        window.openRegisterModal = () => {
             document.getElementById('register-modal').classList.remove('hidden');
-        }
-        function closeRegisterModal() {
-            document.getElementById('register-modal').classList.add('hidden');
-        }
+            document.getElementById('reg-error').classList.add('hidden');
+            document.getElementById('reg-otp-success').classList.add('hidden');
+        };
+        window.closeRegisterModal = () => document.getElementById('register-modal').classList.add('hidden');
+        window.closeRegisterStep2Modal = () => document.getElementById('register-step2-modal').classList.add('hidden');
+        window.openForgotPasswordModal = () => {
+            document.getElementById('forgot-password-modal').classList.remove('hidden');
+            document.getElementById('forgot-success-box').classList.add('hidden');
+            document.getElementById('forgot-error').classList.add('hidden');
+        };
+        window.closeForgotPasswordModal = () => document.getElementById('forgot-password-modal').classList.add('hidden');
 
-        async function sendRegisterOtp() {
-            const errEl = document.getElementById('reg-error');
-            errEl.classList.add('hidden');
+        // Step 1A: Send Phone SMS OTP
+        window.sendRegisterOtp = async () => {
             const name = document.getElementById('reg-name').value.trim();
-            const admissionNumber = document.getElementById('reg-adm').value.trim();
-            const phone = document.getElementById('reg-phone').value.trim();
+            const adm = document.getElementById('reg-adm').value.trim().toUpperCase();
+            const phone = document.getElementById('reg-phone').value.replace(/\D/g, '').slice(-10);
+            const errEl = document.getElementById('reg-error');
+            const okBox = document.getElementById('reg-otp-success');
+            errEl.classList.add('hidden');
+            okBox.classList.add('hidden');
 
-            if (!name || !admissionNumber || phone.length !== 10) {
-                errEl.textContent = 'Enter Name, Admission Number, and a valid 10-digit Phone Number.';
+            if (!name || !adm || phone.length !== 10) {
+                errEl.textContent = 'Enter Full Name, Admission Number, and a valid 10-digit mobile number.';
                 errEl.classList.remove('hidden');
                 return;
             }
-
             try {
-                const res = await apiFetch('/api/auth/student/register/request-otp', {
-                    method: 'POST',
-                    body: JSON.stringify({ name, admissionNumber, phone })
-                });
-                showToast(res.message || 'OTP sent to your mobile number.', 'otp');
-                document.getElementById('reg-otp').focus();
+                const btn = document.getElementById('reg-send-otp-btn');
+                btn.disabled = true;
+                btn.textContent = 'Sending...';
+                registerConfirmationResult = await signInWithPhoneNumber(auth, '+91' + phone, ensureRecaptcha());
+                document.getElementById('reg-otp-success-text').textContent = `OTP sent successfully to +91 XXXXXX${phone.slice(-4)}!`;
+                okBox.classList.remove('hidden');
+                btn.textContent = 'Resend OTP';
+                btn.disabled = false;
             } catch (err) {
-                errEl.textContent = err.message;
+                errEl.textContent = err.message || 'Failed to send OTP.';
                 errEl.classList.remove('hidden');
+                document.getElementById('reg-send-otp-btn').disabled = false;
+                document.getElementById('reg-send-otp-btn').textContent = 'Send OTP';
             }
-        }
+        };
 
-        async function handleRegisterSubmit(e) {
+        // Step 1B: Verify Phone OTP & open Step 2 Modal (DO NOT write to DB yet)
+        window.handleRegisterSubmit = async (e) => {
             e.preventDefault();
             const errEl = document.getElementById('reg-error');
             errEl.classList.add('hidden');
-
-            const name = document.getElementById('reg-name').value.trim();
-            const admissionNumber = document.getElementById('reg-adm').value.trim();
-            const phone = document.getElementById('reg-phone').value.trim();
             const otp = document.getElementById('reg-otp').value.trim();
-
+            if (!registerConfirmationResult) {
+                errEl.textContent = 'Please click Send OTP first.';
+                errEl.classList.remove('hidden');
+                return;
+            }
             try {
-                await apiFetch('/api/auth/student/register', {
-                    method: 'POST',
-                    body: JSON.stringify({ name, admissionNumber, phone, otp })
-                });
-                showToast('Account created successfully! Please login.', 'success');
-                document.getElementById('register-form').reset();
+                await registerConfirmationResult.confirm(otp);
+                pendingRegistration = {
+                    name: document.getElementById('reg-name').value.trim(),
+                    admissionNumber: document.getElementById('reg-adm').value.trim().toUpperCase(),
+                    phone: document.getElementById('reg-phone').value.replace(/\D/g, '').slice(-10)
+                };
+                await signOut(auth); // Sign out temporary phone session before creating email+password account
                 closeRegisterModal();
-                document.getElementById('student-identifier').value = phone;
+                document.getElementById('register-step2-modal').classList.remove('hidden');
             } catch (err) {
-                errEl.textContent = err.message;
+                errEl.textContent = 'Invalid OTP. Please check and try again.';
                 errEl.classList.remove('hidden');
             }
-        }
+        };
 
-        // --- Student Login ---
-        async function sendLoginOTP() {
-            const errEl = document.getElementById('login-id-error');
+        // Step 2A: Create Auth user & send free Email Verification link
+        window.sendEmailVerificationForSignup = async () => {
+            const email = document.getElementById('reg-email').value.trim().toLowerCase();
+            const password = document.getElementById('reg-password').value;
+            const confirm = document.getElementById('reg-confirm-password').value;
+            const errEl = document.getElementById('reg-step2-error');
+            const sentBox = document.getElementById('reg-email-sent-box');
             errEl.classList.add('hidden');
+            sentBox.classList.add('hidden');
+
+            if (!email || password.length < 6) {
+                errEl.textContent = 'Enter a valid email and a password of at least 6 characters.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            if (password !== confirm) {
+                errEl.textContent = 'Passwords do not match.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            try {
+                const btn = document.getElementById('reg-send-email-btn');
+                btn.disabled = true;
+                btn.textContent = 'Sending...';
+                const cred = await createUserWithEmailAndPassword(auth, email, password);
+                await sendEmailVerification(cred.user);
+                sentBox.classList.remove('hidden');
+                document.getElementById('reg-finalize-btn').disabled = false;
+                btn.textContent = 'Resend Verification Email';
+                btn.disabled = false;
+            } catch (err) {
+                errEl.textContent = err.message || 'Could not send verification email.';
+                errEl.classList.remove('hidden');
+                document.getElementById('reg-send-email-btn').disabled = false;
+                document.getElementById('reg-send-email-btn').textContent = 'Send Verification Email';
+            }
+        };
+
+        // Step 2B: Confirm emailVerified === true BEFORE saving to Firestore
+        window.handleFinalizeAccount = async (e) => {
+            e.preventDefault();
+            const errEl = document.getElementById('reg-step2-error');
+            errEl.classList.add('hidden');
+            const user = auth.currentUser;
+            if (!user) {
+                errEl.textContent = 'Please click Send Verification Email first.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            await user.reload();
+            if (!user.emailVerified) {
+                errEl.textContent = 'Email is not verified yet. Please click the link sent to your inbox, then try again.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            try {
+                await setDoc(doc(db, 'students', user.uid), {
+                    ...pendingRegistration,
+                    email: user.email.toLowerCase(),
+                    createdAt: new Date().toISOString()
+                });
+                closeRegisterStep2Modal();
+                pendingRegistration = null;
+                document.getElementById('student-identifier').value = user.email;
+                alert('Account verified and created successfully! You can now log in.');
+            } catch (err) {
+                errEl.textContent = err.message || 'Failed to save student account.';
+                errEl.classList.remove('hidden');
+            }
+        };
+
+        // Login with Email OR Phone OR Admission Number + Password (NO OTP)
+        window.handleStudentLogin = async (e) => {
+            e.preventDefault();
+            const idErr = document.getElementById('login-id-error');
+            const pwErr = document.getElementById('login-password-error');
+            idErr.classList.add('hidden');
+            pwErr.classList.add('hidden');
+
             const identifier = document.getElementById('student-identifier').value.trim();
-
-            if (!identifier) {
-                errEl.textContent = 'Enter your registered Phone Number or Admission Number.';
-                errEl.classList.remove('hidden');
-                return;
-            }
+            const password = document.getElementById('student-password').value;
 
             try {
-                const res = await apiFetch('/api/auth/student/request-otp', {
-                    method: 'POST',
-                    body: JSON.stringify({ identifier })
-                });
-                showToast(res.message || 'OTP sent to your registered mobile number.', 'otp');
-                document.getElementById('student-otp').focus();
-            } catch (err) {
-                errEl.textContent = err.message;
-                errEl.classList.remove('hidden');
-            }
-        }
-
-        async function handleStudentLogin(e) {
-            e.preventDefault();
-            const errEl = document.getElementById('otp-error');
-            errEl.classList.add('hidden');
-            const identifier = document.getElementById('student-identifier').value.trim();
-            const otp = document.getElementById('student-otp').value.trim();
-
-            if (!identifier || !otp) {
-                errEl.textContent = 'Please enter your Phone/Admission Number and the 6-digit OTP.';
-                errEl.classList.remove('hidden');
-                return;
-            }
-
-            try {
-                const res = await apiFetch('/api/auth/student/verify-otp', {
-                    method: 'POST',
-                    body: JSON.stringify({ identifier, otp })
-                });
-                saveSession({ role: 'student', token: res.token, student: res.student });
-                document.getElementById('student-otp').value = '';
-                showToast(`Welcome, ${escapeHTML(res.student.name)}!`, 'success');
-                renderApp();
-            } catch (err) {
-                errEl.textContent = err.message;
-                errEl.classList.remove('hidden');
-            }
-        }
-
-        // --- Admin Login ---
-        async function handleAdminLogin(e) {
-            e.preventDefault();
-            const errEl = document.getElementById('admin-error');
-            errEl.classList.add('hidden');
-            const email = document.getElementById('admin-id').value.trim();
-            const password = document.getElementById('admin-password').value;
-
-            try {
-                const res = await apiFetch('/api/auth/admin/login', {
-                    method: 'POST',
-                    body: JSON.stringify({ email, password })
-                });
-                saveSession({ role: 'admin', token: res.token, admin: res.admin });
-                showToast('Logged in to Admin Dashboard.', 'success');
-                renderApp();
-            } catch (err) {
-                errEl.textContent = err.message;
-                errEl.classList.remove('hidden');
-            }
-        }
-
-        async function logout() {
-            try {
-                await apiFetch('/api/auth/logout', { method: 'POST' });
-            } catch {}
-            saveSession(null);
-            showToast('Logged out safely.', 'info');
-            renderApp();
-        }
-
-        // --- Badges ---
-        function getStatusBadge(status) {
-            if (status === 'Pending') {
-                return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Pending</span>`;
-            }
-            if (status === 'In Progress') {
-                return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 border border-blue-200"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>In Progress</span>`;
-            }
-            return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Resolved</span>`;
-        }
-
-        // --- Photo Handlers ---
-        function handlePhotoSelect(event) {
-            const file = event.target.files[0];
-            const errEl = document.getElementById('photo-error');
-            errEl.classList.add('hidden');
-            if (!file) { removeSelectedPhoto(); return; }
-
-            if (!file.type || !file.type.startsWith('image/')) {
-                errEl.textContent = 'Only photo/image files (JPG, PNG, WEBP, GIF) are allowed.';
-                errEl.classList.remove('hidden');
-                removeSelectedPhoto();
-                return;
-            }
-            if (file.size > MAX_PHOTO_SIZE_BYTES) {
-                errEl.textContent = `Photo is too large (${(file.size / (1024 * 1024)).toFixed(2)} MB). Max allowed is 15 MB.`;
-                errEl.classList.remove('hidden');
-                removeSelectedPhoto();
-                return;
-            }
-
-            selectedPhotoFile = file;
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                document.getElementById('photo-preview-img').src = e.target.result;
-                document.getElementById('photo-preview-name').textContent = file.name;
-                document.getElementById('photo-preview-size').textContent = file.size >= 1048576
-                    ? `${(file.size / 1048576).toFixed(2)} MB`
-                    : `${(file.size / 1024).toFixed(1)} KB`;
-                document.getElementById('photo-placeholder').classList.add('hidden');
-                document.getElementById('photo-preview-wrapper').classList.remove('hidden');
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function removeSelectedPhoto() {
-            selectedPhotoFile = null;
-            const input = document.getElementById('comp-photo');
-            if (input) input.value = '';
-            document.getElementById('photo-preview-img').src = '';
-            document.getElementById('photo-preview-wrapper').classList.add('hidden');
-            document.getElementById('photo-placeholder').classList.remove('hidden');
-        }
-
-        function openPhotoModal(src, caption = '') {
-            document.getElementById('photo-modal-img').src = src;
-            document.getElementById('photo-modal-caption').textContent = caption;
-            document.getElementById('photo-modal').classList.remove('hidden');
-        }
-        function closePhotoModal() {
-            document.getElementById('photo-modal').classList.add('hidden');
-            document.getElementById('photo-modal-img').src = '';
-        }
-
-        // --- Student Account Management ---
-        function openAccountModal() {
-            const session = getSession();
-            if (!session || !session.student) return;
-            document.getElementById('edit-name').value = session.student.name;
-            document.getElementById('edit-adm').value = session.student.admissionNumber;
-            document.getElementById('edit-phone').value = `+91 ${session.student.phone}`;
-            document.getElementById('account-modal').classList.remove('hidden');
-        }
-        function closeAccountModal() {
-            document.getElementById('account-modal').classList.add('hidden');
-        }
-
-        async function handleUpdateProfile(e) {
-            e.preventDefault();
-            const name = document.getElementById('edit-name').value.trim();
-            const admissionNumber = document.getElementById('edit-adm').value.trim();
-            try {
-                const res = await apiFetch('/api/student/profile', {
-                    method: 'PUT',
-                    body: JSON.stringify({ name, admissionNumber })
-                });
-                const session = getSession();
-                session.student = res.student;
-                saveSession(session);
-                showToast('Account details updated!', 'success');
-                closeAccountModal();
-                renderStudentComplaints();
-            } catch (err) {
-                showToast(err.message, 'error');
-            }
-        }
-
-        // --- Student Dashboard ---
-        async function handleCreateComplaint(e) {
-            e.preventDefault();
-            const formData = new FormData();
-            formData.append('category', document.getElementById('comp-category').value);
-            formData.append('floor', document.getElementById('comp-floor').value);
-            formData.append('room', document.getElementById('comp-room').value.trim());
-            formData.append('title', document.getElementById('comp-title').value.trim());
-            formData.append('description', document.getElementById('comp-description').value.trim());
-            if (selectedPhotoFile) formData.append('photo', selectedPhotoFile);
-
-            try {
-                const created = await apiFetch('/api/complaints', { method: 'POST', body: formData });
-                document.getElementById('new-complaint-form').reset();
-                removeSelectedPhoto();
-                showToast(`Complaint <strong>${escapeHTML(created.ticketId)}</strong> submitted!`, 'success');
-                renderStudentComplaints();
-            } catch (err) {
-                showToast(err.message, 'error');
-            }
-        }
-
-        async function renderStudentComplaints() {
-            const session = getSession();
-            if (!session || !session.student) return;
-
-            document.getElementById('student-nav-name').textContent = session.student.name;
-            document.getElementById('student-nav-adm').textContent = `(${session.student.admissionNumber})`;
-
-            try {
-                const list = await apiFetch('/api/complaints');
-                const pendingCount = list.filter(c => c.status === 'Pending').length;
-
-                document.getElementById('student-stat-total').textContent = list.length;
-                document.getElementById('student-stat-pending').textContent = pendingCount;
-                document.getElementById('student-stat-progress').textContent = list.filter(c => c.status === 'In Progress').length;
-                document.getElementById('student-stat-resolved').textContent = list.filter(c => c.status === 'Resolved').length;
-                document.getElementById('student-list-count').textContent = `${list.length} Ticket${list.length === 1 ? '' : 's'}`;
-
-                const banner = document.getElementById('pending-limit-banner');
-                const submitBtn = document.getElementById('submit-complaint-btn');
-                if (pendingCount >= 3) {
-                    banner.classList.remove('hidden');
-                    submitBtn.disabled = true;
-                } else {
-                    banner.classList.add('hidden');
-                    submitBtn.disabled = false;
+                let emailToUse = identifier.toLowerCase();
+                if (!identifier.includes('@')) {
+                    const digits = identifier.replace(/\D/g, '');
+                    const q = (digits.length === 10 && digits === identifier)
+                        ? query(collection(db, 'students'), where('phone', '==', digits))
+                        : query(collection(db, 'students'), where('admissionNumber', '==', identifier.toUpperCase()));
+                    const snap = await getDocs(q);
+                    if (snap.empty) {
+                        idErr.textContent = 'No account found with this Phone or Admission Number.';
+                        idErr.classList.remove('hidden');
+                        return;
+                    }
+                    emailToUse = snap.docs[0].data().email;
                 }
-
-                const container = document.getElementById('student-complaints-container');
-                if (list.length === 0) {
-                    container.innerHTML = `
-                        <div class="p-10 text-center text-slate-500">
-                            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3 text-xl">
-                                <i class="fa-regular fa-folder-open"></i>
-                            </div>
-                            <p class="font-semibold text-slate-700">No complaints yet</p>
-                            <p class="text-xs mt-1">Use the form on the left to submit your first hostel complaint.</p>
-                        </div>
-                    `;
+                const cred = await signInWithEmailAndPassword(auth, emailToUse, password);
+                await cred.user.reload();
+                if (!cred.user.emailVerified) {
+                    pwErr.textContent = 'Please verify your email address before logging in.';
+                    pwErr.classList.remove('hidden');
+                    await signOut(auth);
                     return;
                 }
-
-                container.innerHTML = list.map(c => `
-                    <div class="p-5 hover:bg-slate-50/80 transition-colors space-y-3">
-                        <div class="flex flex-wrap items-start justify-between gap-2">
-                            <div class="space-y-1">
-                                <div class="flex items-center gap-2 flex-wrap">
-                                    <span class="font-mono text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-md">${escapeHTML(c.ticketId)}</span>
-                                    <span class="text-xs font-medium text-slate-500"><i class="fa-regular fa-calendar mr-1"></i>${escapeHTML(c.submittedDate)} &bull; ${escapeHTML(c.submittedTime)}</span>
-                                </div>
-                                <h4 class="font-bold text-slate-900 text-sm sm:text-base">${escapeHTML(c.title)}</h4>
-                            </div>
-                            ${getStatusBadge(c.status)}
-                        </div>
-                        <p class="text-sm text-slate-600 leading-relaxed">${escapeHTML(c.description)}</p>
-                        ${c.photoPath ? `
-                            <div class="pt-1">
-                                <img src="${API_BASE}${c.photoPath}" alt="Complaint Photo" onclick="openPhotoModal(this.src, '${escapeHTML(c.ticketId)}')"
-                                    class="w-28 h-20 object-cover rounded-xl border border-slate-200 cursor-zoom-in hover:opacity-90 transition-opacity shadow-sm">
-                            </div>
-                        ` : ''}
-                        <div class="flex flex-wrap items-center gap-2 pt-1 text-xs font-semibold">
-                            <span class="px-2.5 py-1 rounded-full bg-purple-50 text-purple-700 border border-purple-200"><i class="fa-solid fa-tag mr-1"></i>${escapeHTML(c.category)}</span>
-                            <span class="px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200"><i class="fa-solid fa-layer-group mr-1"></i>${escapeHTML(c.floor)} Floor</span>
-                            <span class="px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200"><i class="fa-solid fa-door-open mr-1"></i>Room ${escapeHTML(c.room)}</span>
-                        </div>
-                        ${c.remarks ? `
-                            <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3 text-xs text-slate-700 flex items-start gap-2">
-                                <i class="fa-solid fa-comment-dots text-indigo-500 mt-0.5"></i>
-                                <div><span class="font-semibold text-slate-900">Admin Remarks:</span> ${escapeHTML(c.remarks)}</div>
-                            </div>
-                        ` : ''}
-                    </div>
-                `).join('');
+                document.getElementById('auth-view').classList.add('hidden');
+                document.getElementById('student-view').classList.remove('hidden');
             } catch (err) {
-                showToast(err.message, 'error');
+                pwErr.textContent = 'Invalid credentials or password.';
+                pwErr.classList.remove('hidden');
             }
-        }
+        };
 
-        // --- Admin Dashboard ---
-        function setAdminStatusFilter(status) {
-            document.getElementById('admin-filter-status').value = status;
-            syncStatCardHighlight();
-            renderAdminComplaints();
-        }
-
-        function syncStatCardHighlight() {
-            const current = document.getElementById('admin-filter-status').value;
-            ['All', 'Pending', 'In Progress', 'Resolved'].forEach(s => {
-                const el = document.getElementById(`card-filter-${s}`);
-                if (!el) return;
-                el.classList.toggle('ring-2', s === current);
-                el.classList.toggle('ring-offset-1', s === current);
-                el.classList.toggle('ring-indigo-500', s === current && s === 'All');
-                el.classList.toggle('ring-amber-500', s === current && s === 'Pending');
-                el.classList.toggle('ring-blue-500', s === current && s === 'In Progress');
-                el.classList.toggle('ring-emerald-500', s === current && s === 'Resolved');
-            });
-        }
-
-        async function renderAdminComplaints() {
-            const session = getSession();
-            if (!session || session.role !== 'admin') return;
-            document.getElementById('admin-nav-email').textContent = session.admin?.email || 'admin@hostel';
-
+        // Forgot Password (sends reset link to email)
+        window.handleForgotPasswordSubmit = async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('forgot-email').value.trim().toLowerCase();
+            const errEl = document.getElementById('forgot-error');
+            const okBox = document.getElementById('forgot-success-box');
+            errEl.classList.add('hidden');
+            okBox.classList.add('hidden');
             try {
-                const all = await apiFetch('/api/complaints');
-                cachedAdminComplaints = all;
-
-                document.getElementById('admin-stat-total').textContent = all.length;
-                document.getElementById('admin-stat-pending').textContent = all.filter(c => c.status === 'Pending').length;
-                document.getElementById('admin-stat-progress').textContent = all.filter(c => c.status === 'In Progress').length;
-                document.getElementById('admin-stat-resolved').textContent = all.filter(c => c.status === 'Resolved').length;
-
-                const query = document.getElementById('admin-search').value.trim().toLowerCase();
-                const statusFilter = document.getElementById('admin-filter-status').value;
-                const categoryFilter = document.getElementById('admin-filter-category').value;
-
-                const filtered = all.filter(c => {
-                    const matchesQuery = !query ||
-                        c.ticketId.toLowerCase().includes(query) ||
-                        c.studentName.toLowerCase().includes(query) ||
-                        c.admissionNumber.toLowerCase().includes(query) ||
-                        c.room.toLowerCase().includes(query) ||
-                        c.floor.toLowerCase().includes(query) ||
-                        c.title.toLowerCase().includes(query) ||
-                        c.studentPhone.includes(query);
-                    const matchesStatus = statusFilter === 'All' || c.status === statusFilter;
-                    const matchesCategory = categoryFilter === 'All' || c.category === categoryFilter;
-                    return matchesQuery && matchesStatus && matchesCategory;
-                });
-
-                const container = document.getElementById('admin-complaints-container');
-                if (filtered.length === 0) {
-                    container.innerHTML = `
-                        <div class="bg-white rounded-2xl border border-slate-200 p-12 text-center text-slate-500">
-                            <i class="fa-solid fa-magnifying-glass text-2xl text-slate-300 mb-3"></i>
-                            <p class="font-semibold text-slate-700">No matching complaints found</p>
-                        </div>
-                    `;
-                    return;
-                }
-
-                container.innerHTML = filtered.map(c => `
-                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 transition-all hover:border-indigo-200">
-                        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
-                            <div class="flex-1 space-y-2.5">
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <span class="font-mono text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-md">${escapeHTML(c.ticketId)}</span>
-                                    <span class="text-xs font-bold text-slate-900 bg-slate-100 border border-slate-200 px-2.5 py-0.5 rounded-md"><i class="fa-solid fa-user mr-1 text-slate-500"></i>${escapeHTML(c.studentName)}</span>
-                                    <span class="text-xs font-bold text-violet-700 bg-violet-50 border border-violet-200 px-2.5 py-0.5 rounded-md">${escapeHTML(c.admissionNumber)}</span>
-                                    ${getStatusBadge(c.status)}
-                                    <span class="text-xs text-slate-500 font-medium"><i class="fa-regular fa-calendar mr-1"></i>${escapeHTML(c.submittedDate)} &bull; <i class="fa-regular fa-clock ml-1 mr-1"></i>${escapeHTML(c.submittedTime)}</span>
-                                </div>
-                                <h4 class="text-base sm:text-lg font-bold text-slate-900">${escapeHTML(c.title)}</h4>
-                                <p class="text-sm text-slate-600 leading-relaxed">${escapeHTML(c.description)}</p>
-                                ${c.photoPath ? `
-                                    <div class="pt-1">
-                                        <img src="${API_BASE}${c.photoPath}" alt="Complaint Attachment" onclick="openPhotoModal(this.src, '${escapeHTML(c.ticketId)}')"
-                                            class="w-32 h-24 object-cover rounded-xl border border-slate-200 cursor-zoom-in hover:opacity-90 transition-opacity shadow-sm">
-                                    </div>
-                                ` : ''}
-                                <div class="flex flex-wrap items-center gap-2 pt-1 text-xs font-semibold">
-                                    <span class="px-2.5 py-1 rounded-full bg-purple-50 text-purple-700 border border-purple-200"><i class="fa-solid fa-tag mr-1"></i>${escapeHTML(c.category)}</span>
-                                    <span class="px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200"><i class="fa-solid fa-layer-group mr-1"></i>${escapeHTML(c.floor)} Floor</span>
-                                    <span class="px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200"><i class="fa-solid fa-door-open mr-1"></i>Room ${escapeHTML(c.room)}</span>
-                                    <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200"><i class="fa-solid fa-phone mr-1"></i>+91 ${escapeHTML(c.studentPhone)}</span>
-                                </div>
-                            </div>
-
-                            <div class="w-full lg:w-80 bg-slate-50 rounded-2xl p-4 border border-slate-200/70 space-y-3 shrink-0">
-                                <div>
-                                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Update Status</label>
-                                    <select id="status-${c._id}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
-                                        <option value="Pending" ${c.status === 'Pending' ? 'selected' : ''}>Pending</option>
-                                        <option value="In Progress" ${c.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
-                                        <option value="Resolved" ${c.status === 'Resolved' ? 'selected' : ''}>Resolved</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Admin Remarks</label>
-                                    <textarea id="remarks-${c._id}" rows="2" placeholder="Add resolution note or technician update..."
-                                        class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40 resize-none">${escapeHTML(c.remarks || '')}</textarea>
-                                </div>
-                                <button onclick="updateComplaint('${c._id}', '${escapeHTML(c.ticketId)}')" class="w-full py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
-                                    <i class="fa-solid fa-floppy-disk"></i> Save Update
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                `).join('');
+                await sendPasswordResetEmail(auth, email);
+                okBox.classList.remove('hidden');
             } catch (err) {
-                showToast(err.message, 'error');
+                errEl.textContent = err.message || 'Could not send reset email.';
+                errEl.classList.remove('hidden');
             }
-        }
-
-        async function updateComplaint(id, ticketId) {
-            const status = document.getElementById(`status-${id}`).value;
-            const remarks = document.getElementById(`remarks-${id}`).value.trim();
-            try {
-                await apiFetch(`/api/complaints/${id}`, {
-                    method: 'PATCH',
-                    body: JSON.stringify({ status, remarks })
-                });
-                showToast(`Updated <strong>${escapeHTML(ticketId)}</strong> to <em>${escapeHTML(status)}</em>.`, 'success');
-                renderAdminComplaints();
-            } catch (err) {
-                showToast(err.message, 'error');
-            }
-        }
-
-        // --- Admin Management Modal ---
-        function openManagementModal() {
-            document.getElementById('management-modal').classList.remove('hidden');
-            loadStudentsDirectory();
-        }
-        function closeManagementModal() {
-            document.getElementById('management-modal').classList.add('hidden');
-        }
-
-        async function loadStudentsDirectory() {
-            try {
-                const students = await apiFetch('/api/admin/students');
-                document.getElementById('mgmt-student-count').textContent = `${students.length} Student${students.length === 1 ? '' : 's'}`;
-                const list = document.getElementById('mgmt-students-list');
-                if (students.length === 0) {
-                    list.innerHTML = `<div class="p-6 text-center text-xs text-slate-500">No registered students yet.</div>`;
-                    return;
-                }
-                list.innerHTML = students.map(s => `
-                    <div class="p-4 flex flex-wrap items-center justify-between gap-3">
-                        <div>
-                            <p class="text-sm font-bold text-slate-900">${escapeHTML(s.name)} <span class="text-xs font-semibold text-indigo-600 ml-1">(${escapeHTML(s.admissionNumber)})</span></p>
-                            <p class="text-xs text-slate-500"><i class="fa-solid fa-phone mr-1"></i>+91 ${escapeHTML(s.phone)}</p>
-                        </div>
-                        <button onclick="deleteStudentAccount('${s._id}', '${escapeHTML(s.name)}')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 text-xs font-semibold transition-colors">
-                            <i class="fa-solid fa-trash-can mr-1"></i> Delete
-                        </button>
-                    </div>
-                `).join('');
-            } catch (err) {
-                showToast(err.message, 'error');
-            }
-        }
-
-        async function deleteStudentAccount(id, name) {
-            try {
-                await apiFetch(`/api/admin/students/${id}`, { method: 'DELETE' });
-                showToast(`Deleted student account: ${escapeHTML(name)}`, 'info');
-                loadStudentsDirectory();
-            } catch (err) {
-                showToast(err.message, 'error');
-            }
-        }
-
-        function getFilteredExportRows() {
-            const from = document.getElementById('export-from').value;
-            const to = document.getElementById('export-to').value;
-            return cachedAdminComplaints.filter(c => {
-                if (from && c.submittedDate < from) return false;
-                if (to && c.submittedDate > to) return false;
-                return true;
-            });
-        }
-
-        function exportLogsCSV() {
-            const rows = getFilteredExportRows();
-            if (rows.length === 0) { showToast('No complaints found for selected date range.', 'info'); return; }
-            const headers = ['Ticket ID', 'Date', 'Time', 'Student Name', 'Admission No', 'Phone', 'Category', 'Floor', 'Room', 'Status', 'Title', 'Description', 'Remarks'];
-            const csv = [
-                headers.join(','),
-                ...rows.map(c => [
-                    c.ticketId, c.submittedDate, c.submittedTime, c.studentName, c.admissionNumber,
-                    c.studentPhone, c.category, c.floor, c.room, c.status, c.title, c.description, c.remarks || ''
-                ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','))
-            ].join('\n');
-
-            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `ABESIT_Hostel_Complaints_${new Date().toISOString().split('T')[0]}.csv`;
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast('Excel (CSV) log downloaded!', 'success');
-        }
-
-        function exportLogsPDF() {
-            const rows = getFilteredExportRows();
-            if (rows.length === 0) { showToast('No complaints found for selected date range.', 'info'); return; }
-            const win = window.open('', '_blank');
-            if (!win) { showToast('Please allow pop-ups to export PDF.', 'error'); return; }
-            win.document.write(`
-                <html><head><title>ABESIT Hostel Complaint Log</title>
-                <style>
-                    body { font-family: Arial, sans-serif; padding: 20px; font-size: 11px; }
-                    h2 { margin-bottom: 4px; color: #133457; }
-                    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
-                    th, td { border: 1px solid #cbd5e1; padding: 6px; text-align: left; }
-                    th { background: #f1f5f9; }
-                </style></head><body>
-                <h2>ABESIT Hostel Maintenance Portal - Complaint Log</h2>
-                <p>Total Records: ${rows.length}</p>
-                <table>
-                    <thead><tr><th>Ticket ID</th><th>Date & Time</th><th>Student</th><th>Admission No</th><th>Category</th><th>Floor / Room</th><th>Status</th><th>Title</th><th>Remarks</th></tr></thead>
-                    <tbody>
-                        ${rows.map(c => `<tr>
-                            <td>${escapeHTML(c.ticketId)}</td>
-                            <td>${escapeHTML(c.submittedDate)} ${escapeHTML(c.submittedTime)}</td>
-                            <td>${escapeHTML(c.studentName)}</td>
-                            <td>${escapeHTML(c.admissionNumber)}</td>
-                            <td>${escapeHTML(c.category)}</td>
-                            <td>${escapeHTML(c.floor)} / ${escapeHTML(c.room)}</td>
-                            <td>${escapeHTML(c.status)}</td>
-                            <td>${escapeHTML(c.title)}</td>
-                            <td>${escapeHTML(c.remarks || '')}</td>
-                        </tr>`).join('')}
-                    </tbody>
-                </table>
-                <script>window.onload = function() { window.print(); }<\/script>
-                </body></html>
-            `);
-            win.document.close();
-        }
-
-        // --- App Router ---
-        function renderApp() {
-            const session = getSession();
-            const authView = document.getElementById('auth-view');
-            const studentView = document.getElementById('student-view');
-            const adminView = document.getElementById('admin-view');
-
-            authView.classList.add('hidden');
-            studentView.classList.add('hidden');
-            adminView.classList.add('hidden');
-
-            if (!session || !session.token) {
-                authView.classList.remove('hidden');
-            } else if (session.role === 'student') {
-                studentView.classList.remove('hidden');
-                renderStudentComplaints();
-            } else if (session.role === 'admin') {
-                adminView.classList.remove('hidden');
-                syncStatCardHighlight();
-                renderAdminComplaints();
-            }
-        }
-
-        window.addEventListener('DOMContentLoaded', renderApp);
+        };
     </script>
 </body>
 </html>
