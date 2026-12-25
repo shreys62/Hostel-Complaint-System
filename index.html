@@ -51,13 +51,11 @@
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
 
-    <!-- Toast Notification Container (z-[100] so it always stays ABOVE all modals) -->
+    <!-- Toast Notification Container (z-[100] so it stays above all modals) -->
     <div id="toast-container" class="fixed top-5 right-5 z-[100] flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
     <!-- Invisible reCAPTCHA container required by Firebase Phone Auth -->
     <div id="recaptcha-container"></div>
-
-    <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
     <!-- ===================================================================== -->
     <!-- 1. WELCOME DASHBOARD & LOGIN INTERFACE                                -->
@@ -153,10 +151,10 @@
                 <div class="bg-white rounded-3xl shadow-xl shadow-slate-200/70 border border-slate-200/80 overflow-hidden">
                     <!-- Login Mode Tabs -->
                     <div class="p-2 bg-slate-100/80 border-b border-slate-200/60 flex gap-1.5">
-                        <button id="tab-student" onclick="switchLoginTab('student')" class="flex-1 py-2.5 px-4 rounded-2xl text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 bg-white text-indigo-700 shadow-sm">
+                        <button type="button" id="tab-student" onclick="switchLoginTab('student')" class="flex-1 py-2.5 px-4 rounded-2xl text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 bg-white text-indigo-700 shadow-sm">
                             <i class="fa-solid fa-user-graduate"></i> Student Login
                         </button>
-                        <button id="tab-admin" onclick="switchLoginTab('admin')" class="flex-1 py-2.5 px-4 rounded-2xl text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900">
+                        <button type="button" id="tab-admin" onclick="switchLoginTab('admin')" class="flex-1 py-2.5 px-4 rounded-2xl text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900">
                             <i class="fa-solid fa-user-shield"></i> Admin Login
                         </button>
                     </div>
@@ -175,7 +173,7 @@
                                     <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
                                         <i class="fa-solid fa-id-card text-sm"></i>
                                     </span>
-                                    <input type="text" id="student-identifier" required placeholder="student@email.com, 9876543210 or 2024B0101001"
+                                    <input type="text" id="student-identifier" required placeholder="student@email.com, 9876543210 or 2026CSAI123"
                                         class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-600 transition-all">
                                 </div>
                                 <p id="login-id-error" class="text-xs text-rose-600 mt-1.5 hidden"></p>
@@ -298,7 +296,7 @@
                         </svg>
                     </div>
                     <div class="flex items-center gap-2 min-w-0">
-                        <svg class="h-7 sm:h-8 w-auto hidden xs:block" viewBox="0 0 380 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ABESIT Group of Institutions">
+                        <svg class="h-7 sm:h-8 w-auto hidden sm:block" viewBox="0 0 380 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ABESIT Group of Institutions">
                             <text x="190" y="64" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="78" letter-spacing="4" fill="#133457" stroke="#ef8e24" stroke-width="5" style="paint-order: stroke fill;">ABESIT</text>
                             <text x="190" y="64" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="78" letter-spacing="4" fill="#133457" stroke="#ffffff" stroke-width="1.5" style="paint-order: stroke fill;">ABESIT</text>
                             <rect x="6" y="70" width="368" height="20" fill="#ef8e24" />
@@ -315,11 +313,11 @@
                         <p id="student-nav-name" class="text-sm font-bold text-slate-900"></p>
                         <p id="student-nav-adm" class="text-[11px] font-semibold text-indigo-600"></p>
                     </div>
-                    <button onclick="openAccountModal()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition-colors flex items-center gap-1.5">
+                    <button type="button" onclick="openAccountModal()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition-colors flex items-center gap-1.5">
                         <i class="fa-solid fa-user-gear"></i>
                         <span class="hidden sm:inline">Account</span>
                     </button>
-                    <button onclick="logout()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 shadow-sm transition-colors flex items-center gap-1.5">
+                    <button type="button" onclick="logout()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 shadow-sm transition-colors flex items-center gap-1.5">
                         <i class="fa-solid fa-arrow-right-from-bracket"></i>
                         <span class="hidden sm:inline">Logout</span>
                     </button>
@@ -334,7 +332,7 @@
                     <h2 class="text-2xl font-bold text-slate-900">Student Dashboard</h2>
                     <p class="text-sm text-slate-500 mt-0.5">Submit maintenance requests (max 3 pending at a time) and track live updates.</p>
                 </div>
-                <button onclick="document.getElementById('complaint-form-card').scrollIntoView({ behavior: 'smooth' })"
+                <button type="button" onclick="document.getElementById('complaint-form-card').scrollIntoView({ behavior: 'smooth' })"
                     class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-md shadow-indigo-500/20 transition-all">
                     <i class="fa-solid fa-plus"></i> New Complaint
                 </button>
@@ -542,7 +540,7 @@
                         <p class="text-[11px] text-slate-400">Administrator (Max 5 devices)</p>
                         <p id="admin-nav-email" class="text-sm font-semibold text-white">admin@hostel</p>
                     </div>
-                    <button onclick="logout()" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 shadow-sm transition-colors flex items-center gap-2">
+                    <button type="button" onclick="logout()" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 shadow-sm transition-colors flex items-center gap-2">
                         <i class="fa-solid fa-arrow-right-from-bracket"></i>
                         <span class="hidden sm:inline">Logout</span>
                     </button>
@@ -557,7 +555,7 @@
                     <h2 class="text-2xl font-bold text-slate-900">Admin Complaint Management</h2>
                     <p class="text-sm text-slate-500 mt-0.5">Click any colored stat card below to filter complaints instantly.</p>
                 </div>
-                <button onclick="openManagementModal()" class="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-lg shadow-indigo-500/25 transition-all">
+                <button type="button" onclick="openManagementModal()" class="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-lg shadow-indigo-500/25 transition-all">
                     <i class="fa-solid fa-screwdriver-wrench text-base"></i> Management
                 </button>
             </div>
@@ -644,7 +642,7 @@
     <!-- MODALS                                                                -->
     <!-- ===================================================================== -->
 
-    <!-- Create Student Account Modal (with OTP Verification) -->
+    <!-- Step 1: Create Student Account Modal (Phone OTP Verification) -->
     <div id="register-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeRegisterModal()">
         <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-md w-full p-6 sm:p-7 space-y-5 fade-in" onclick="event.stopPropagation()">
             <div class="flex items-start justify-between">
@@ -659,12 +657,12 @@
             <form id="register-form" onsubmit="handleRegisterSubmit(event)" class="space-y-4">
                 <div>
                     <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Full Name</label>
-                    <input type="text" id="reg-name" required placeholder="e.g. Aarav Sharma"
+                    <input type="text" id="reg-name" required placeholder="e.g. Aditya Parihar"
                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-600">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Admission Number</label>
-                    <input type="text" id="reg-adm" required placeholder="e.g. 2024B0101001"
+                    <input type="text" id="reg-adm" required placeholder="e.g. 2026CSAI123"
                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-600">
                 </div>
                 <div>
@@ -780,7 +778,101 @@
         </div>
     </div>
 
-    <!-- Complete Firebase Auth & Firestore Logic for 2-Step Registration, Password Login & Forgot Password -->
+    <!-- Student Account Management Modal -->
+    <div id="account-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeAccountModal()">
+        <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-md w-full p-6 space-y-5 fade-in" onclick="event.stopPropagation()">
+            <div class="flex items-start justify-between">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">Account Management</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Update your Name or Admission Number.</p>
+                </div>
+                <button type="button" onclick="closeAccountModal()" class="text-slate-400 hover:text-slate-700 p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form onsubmit="handleUpdateProfile(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Full Name</label>
+                    <input type="text" id="edit-name" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Admission Number</label>
+                    <input type="text" id="edit-adm" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Registered Phone (Read-only)</label>
+                    <input type="text" id="edit-phone" disabled class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-100 text-slate-500 text-sm">
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition-colors">
+                    Save Changes
+                </button>
+            </form>
+
+            <!-- Change Email Section -->
+            <div class="pt-4 border-t border-slate-200 space-y-3">
+                <div>
+                    <h4 class="text-sm font-bold text-slate-900">Change Email Address</h4>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Current: <span id="current-account-email" class="font-semibold text-slate-700"></span></p>
+                </div>
+                <div class="space-y-2.5">
+                    <input type="email" id="edit-new-email" placeholder="Enter new email address"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-600">
+                    <div id="change-email-success" class="hidden p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-start gap-2">
+                        <i class="fa-solid fa-envelope-circle-check text-emerald-600 mt-0.5"></i>
+                        <span id="change-email-success-text">Verification link sent to your new email! Click it to verify and complete the change.</span>
+                    </div>
+                    <p id="change-email-error" class="text-xs text-rose-600 hidden"></p>
+                    <button type="button" id="change-email-btn" onclick="handleChangeEmail()"
+                        class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white font-semibold text-xs transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-envelope"></i> Send Verification to New Email
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Separate Registered Students Directory Modal -->
+    <div id="students-modal" class="hidden fixed inset-0 z-[60] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeStudentsModal()">
+        <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-4xl w-full max-h-[88vh] flex flex-col overflow-hidden fade-in" onclick="event.stopPropagation()">
+            <div class="p-6 border-b border-slate-100 flex items-center justify-between gap-3">
+                <div>
+                    <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-users text-indigo-600"></i> Registered Students
+                    </h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Complete list of verified student accounts and their creation dates.</p>
+                </div>
+                <button type="button" onclick="closeStudentsModal()" class="text-slate-400 hover:text-slate-700 p-2 rounded-xl hover:bg-slate-100 transition-colors">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-4 w-full">
+                <div class="relative w-full">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input type="text" id="student-dir-search" oninput="renderStudentsDirectory()" placeholder="Search by Name, Phone Number, Email, or Admission Number..."
+                        class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-600">
+                </div>
+                <div class="flex items-center justify-between">
+                    <span id="mgmt-student-count" class="text-xs font-semibold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">0 Students</span>
+                </div>
+                <div id="mgmt-students-list" class="w-full divide-y divide-slate-100 border border-slate-200 rounded-2xl overflow-hidden bg-white">
+                    <!-- Dynamically populated -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Click-to-Enlarge Photo Modal -->
+    <div id="photo-modal" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closePhotoModal()">
+        <div class="relative max-w-4xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
+            <button type="button" onclick="closePhotoModal()" class="absolute -top-11 right-0 text-white/90 hover:text-white text-sm font-semibold flex items-center gap-1.5 bg-slate-800/80 px-3 py-1.5 rounded-full">
+                <i class="fa-solid fa-xmark"></i> Close
+            </button>
+            <img id="photo-modal-img" src="" alt="Enlarged Complaint Photo" class="max-h-[82vh] w-auto max-w-full rounded-2xl shadow-2xl border border-white/10 object-contain bg-slate-950">
+            <p id="photo-modal-caption" class="text-xs text-slate-200 mt-3 font-medium"></p>
+        </div>
+    </div>
+
+    <!-- Complete Firebase Auth & Firestore Logic -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import {
@@ -789,6 +881,7 @@
             signInWithPhoneNumber,
             createUserWithEmailAndPassword,
             sendEmailVerification,
+            verifyBeforeUpdateEmail,
             signInWithEmailAndPassword,
             sendPasswordResetEmail,
             signOut
@@ -798,12 +891,15 @@
             collection,
             doc,
             setDoc,
+            getDoc,
             getDocs,
+            addDoc,
+            updateDoc,
+            deleteDoc,
             query,
             where
         } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-        // Paste your 6-line firebaseConfig from Firebase Console here
         const firebaseConfig = {
             apiKey: "AIzaSyBxLt1wtEp4UJtramTy_gaYmsbnJjuq3Q4",
             authDomain: "otp-auth-a132a.firebaseapp.com",
@@ -817,9 +913,107 @@
         const auth = getAuth(app);
         const db = getFirestore(app);
 
+        const SESSION_KEY = 'abesit_hostel_session';
+        const MAX_PHOTO_SIZE_BYTES = 15 * 1024 * 1024;
+        let selectedPhotoDataUrl = null;
+        let cachedAdminComplaints = [];
+        let cachedStudents = [];
         let pendingRegistration = null;
         let registerConfirmationResult = null;
         let recaptchaVerifier = null;
+
+        function getSession() {
+            try { return JSON.parse(localStorage.getItem(SESSION_KEY)); }
+            catch { return null; }
+        }
+        function saveSession(session) {
+            if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+            else localStorage.removeItem(SESSION_KEY);
+        }
+
+        function escapeHTML(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            const styles = {
+                success: 'bg-emerald-900 text-white border-emerald-700',
+                error: 'bg-rose-900 text-white border-rose-700',
+                info: 'bg-slate-900 text-white border-slate-700',
+                otp: 'bg-indigo-900 text-white border-indigo-600'
+            };
+            const icons = {
+                success: 'fa-circle-check text-emerald-400',
+                error: 'fa-circle-exclamation text-rose-400',
+                info: 'fa-circle-info text-blue-400',
+                otp: 'fa-comment-sms text-indigo-300'
+            };
+            toast.className = `pointer-events-auto toast-enter flex items-start gap-3 p-4 rounded-2xl border shadow-xl text-sm ${styles[type] || styles.info}`;
+            toast.innerHTML = `
+                <i class="fa-solid ${icons[type] || icons.info} mt-0.5 text-base"></i>
+                <div class="flex-1 leading-snug">${message}</div>
+                <button type="button" onclick="this.parentElement.remove()" class="text-white/60 hover:text-white ml-2">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100%)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 4500);
+        }
+
+        function getStatusBadge(status) {
+            if (status === 'Pending') {
+                return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Pending</span>`;
+            }
+            if (status === 'In Progress') {
+                return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 border border-blue-200"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>In Progress</span>`;
+            }
+            return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Resolved</span>`;
+        }
+
+        function getISTDateParts() {
+            const now = new Date();
+            const ist = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
+            const yyyy = ist.getFullYear();
+            const mm = String(ist.getMonth() + 1).padStart(2, '0');
+            const dd = String(ist.getDate()).padStart(2, '0');
+            const compactDate = `${yyyy}${mm}${dd}`;
+            const submittedDate = `${yyyy}-${mm}-${dd}`;
+            const submittedTime = ist.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+            return { compactDate, submittedDate, submittedTime };
+        }
+
+        async function generateTicketId(floor) {
+            const { compactDate, submittedDate } = getISTDateParts();
+            const map = { Ground: 'G', First: 'F', Second: 'S', Third: 'T' };
+            const code = map[floor] || 'G';
+            const prefix = `${compactDate}-${code}`;
+            try {
+                const snap = await getDocs(
+                    query(
+                        collection(db, 'complaints'),
+                        where('submittedDate', '==', submittedDate),
+                        where('floor', '==', floor)
+                    )
+                );
+                const nextNum = snap.size + 1;
+                return `${prefix}${String(nextNum).padStart(3, '0')}`;
+            } catch (_) {
+                return `${prefix}${String(Math.floor(1 + Math.random() * 999)).padStart(3, '0')}`;
+            }
+        }
 
         function ensureRecaptcha() {
             if (!recaptchaVerifier) {
@@ -828,56 +1022,23 @@
             return recaptchaVerifier;
         }
 
-        window.toggleStudentPasswordVisibility = () => {
-            const input = document.getElementById('student-password');
-            const icon = document.getElementById('student-password-eye-icon');
-            if (input.type === 'password') {
-                input.type = 'text';
-                icon.classList.replace('fa-eye', 'fa-eye-slash');
-            } else {
-                input.type = 'password';
-                icon.classList.replace('fa-eye-slash', 'fa-eye');
-            }
-        };
-
-        window.openRegisterModal = () => {
-            document.getElementById('register-modal').classList.remove('hidden');
-            document.getElementById('reg-error').classList.add('hidden');
-            document.getElementById('reg-otp-success').classList.add('hidden');
-        };
-        window.closeRegisterModal = () => document.getElementById('register-modal').classList.add('hidden');
-        window.closeRegisterStep2Modal = () => document.getElementById('register-step2-modal').classList.add('hidden');
-        window.openForgotPasswordModal = () => {
-            document.getElementById('forgot-password-modal').classList.remove('hidden');
-            document.getElementById('forgot-success-box').classList.add('hidden');
-            document.getElementById('forgot-error').classList.add('hidden');
-        };
-        window.closeForgotPasswordModal = () => document.getElementById('forgot-password-modal').classList.add('hidden');
-
-        // Switch between Student Login & Admin Login tabs
+        // --- Login Tab Switching & Admin Login ---
         window.switchLoginTab = (tab) => {
             const studentTab = document.getElementById('tab-student');
             const adminTab = document.getElementById('tab-admin');
             const studentForm = document.getElementById('student-login-form');
             const adminForm = document.getElementById('admin-login-form');
 
-            const activeClasses = ['bg-white', 'text-indigo-700', 'shadow-sm'];
-            const inactiveClasses = ['text-slate-600', 'hover:text-slate-900'];
-
-            if (tab === 'admin') {
-                studentForm.classList.add('hidden');
-                adminForm.classList.remove('hidden');
-                adminTab.classList.add(...activeClasses);
-                adminTab.classList.remove(...inactiveClasses);
-                studentTab.classList.remove(...activeClasses);
-                studentTab.classList.add(...inactiveClasses);
-            } else {
-                adminForm.classList.add('hidden');
+            if (tab === 'student') {
+                studentTab.className = 'flex-1 py-2.5 px-4 rounded-2xl text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 bg-white text-indigo-700 shadow-sm';
+                adminTab.className = 'flex-1 py-2.5 px-4 rounded-2xl text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900';
                 studentForm.classList.remove('hidden');
-                studentTab.classList.add(...activeClasses);
-                studentTab.classList.remove(...inactiveClasses);
-                adminTab.classList.remove(...activeClasses);
-                adminTab.classList.add(...inactiveClasses);
+                adminForm.classList.add('hidden');
+            } else {
+                adminTab.className = 'flex-1 py-2.5 px-4 rounded-2xl text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 bg-white text-indigo-700 shadow-sm';
+                studentTab.className = 'flex-1 py-2.5 px-4 rounded-2xl text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900';
+                adminForm.classList.remove('hidden');
+                studentForm.classList.add('hidden');
             }
         };
 
@@ -893,17 +1054,29 @@
             }
         };
 
+        window.toggleStudentPasswordVisibility = () => {
+            const input = document.getElementById('student-password');
+            const icon = document.getElementById('student-password-eye-icon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        };
+
         window.handleAdminLogin = (e) => {
             e.preventDefault();
-            const id = document.getElementById('admin-id').value.trim();
-            const pw = document.getElementById('admin-password').value;
             const errEl = document.getElementById('admin-error');
             errEl.classList.add('hidden');
+            const email = document.getElementById('admin-id').value.trim();
+            const password = document.getElementById('admin-password').value;
 
-            if (id === 'admin@hostel' && pw === 'Ac@6307') {
-                document.getElementById('auth-view').classList.add('hidden');
-                document.getElementById('admin-view').classList.remove('hidden');
-                document.getElementById('admin-nav-email').textContent = id;
+            if (email === 'admin@hostel' && password === 'Ac@6307') {
+                saveSession({ role: 'admin', admin: { email } });
+                showToast('Logged in to Admin Dashboard.', 'success');
+                renderApp();
             } else {
                 errEl.textContent = 'Invalid Admin ID or Password.';
                 errEl.classList.remove('hidden');
@@ -911,13 +1084,146 @@
         };
 
         window.logout = async () => {
-            try { await signOut(auth); } catch (_) {}
-            document.getElementById('student-view').classList.add('hidden');
-            document.getElementById('admin-view').classList.add('hidden');
-            document.getElementById('auth-view').classList.remove('hidden');
+            try { await signOut(auth); } catch {}
+            saveSession(null);
+            showToast('Logged out safely.', 'info');
+            renderApp();
         };
 
-        // Step 1A: Send Phone SMS OTP
+        // --- Modals ---
+        window.openRegisterModal = () => {
+            document.getElementById('register-modal').classList.remove('hidden');
+            document.getElementById('reg-error').classList.add('hidden');
+            document.getElementById('reg-otp-success').classList.add('hidden');
+        };
+        window.closeRegisterModal = () => document.getElementById('register-modal').classList.add('hidden');
+        window.closeRegisterStep2Modal = () => document.getElementById('register-step2-modal').classList.add('hidden');
+        window.openForgotPasswordModal = () => {
+            document.getElementById('forgot-password-modal').classList.remove('hidden');
+            document.getElementById('forgot-success-box').classList.add('hidden');
+            document.getElementById('forgot-error').classList.add('hidden');
+        };
+        window.closeForgotPasswordModal = () => document.getElementById('forgot-password-modal').classList.add('hidden');
+
+        // --- Photo Handlers ---
+        window.handlePhotoSelect = (event) => {
+            const file = event.target.files[0];
+            const errEl = document.getElementById('photo-error');
+            errEl.classList.add('hidden');
+            if (!file) { window.removeSelectedPhoto(); return; }
+            if (!file.type || !file.type.startsWith('image/')) {
+                errEl.textContent = 'Only photo/image files (JPG, PNG, WEBP, GIF) are allowed.';
+                errEl.classList.remove('hidden');
+                window.removeSelectedPhoto();
+                return;
+            }
+            if (file.size > MAX_PHOTO_SIZE_BYTES) {
+                errEl.textContent = `Photo is too large. Max allowed is 15 MB.`;
+                errEl.classList.remove('hidden');
+                window.removeSelectedPhoto();
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                selectedPhotoDataUrl = e.target.result;
+                document.getElementById('photo-preview-img').src = e.target.result;
+                document.getElementById('photo-preview-name').textContent = file.name;
+                document.getElementById('photo-preview-size').textContent = file.size >= 1048576
+                    ? `${(file.size / 1048576).toFixed(2)} MB`
+                    : `${(file.size / 1024).toFixed(1)} KB`;
+                document.getElementById('photo-placeholder').classList.add('hidden');
+                document.getElementById('photo-preview-wrapper').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.removeSelectedPhoto = () => {
+            selectedPhotoDataUrl = null;
+            const input = document.getElementById('comp-photo');
+            if (input) input.value = '';
+            document.getElementById('photo-preview-img').src = '';
+            document.getElementById('photo-preview-wrapper').classList.add('hidden');
+            document.getElementById('photo-placeholder').classList.remove('hidden');
+        };
+
+        window.openPhotoModal = (src, caption = '') => {
+            document.getElementById('photo-modal-img').src = src;
+            document.getElementById('photo-modal-caption').textContent = caption;
+            document.getElementById('photo-modal').classList.remove('hidden');
+        };
+        window.closePhotoModal = () => {
+            document.getElementById('photo-modal').classList.add('hidden');
+            document.getElementById('photo-modal-img').src = '';
+        };
+
+        // --- Student Account Management ---
+        window.openAccountModal = () => {
+            const session = getSession();
+            if (!session || !session.student) {
+                showToast('Please log in again to manage your account.', 'error');
+                return;
+            }
+            document.getElementById('edit-name').value = session.student.name || '';
+            document.getElementById('edit-adm').value = session.student.admissionNumber || '';
+            document.getElementById('edit-phone').value = session.student.phone ? `+91 ${session.student.phone}` : (session.student.email || 'Not set');
+            document.getElementById('current-account-email').textContent = session.student.email || auth.currentUser?.email || 'Not set';
+            document.getElementById('edit-new-email').value = '';
+            document.getElementById('change-email-success').classList.add('hidden');
+            document.getElementById('change-email-error').classList.add('hidden');
+            document.getElementById('account-modal').classList.remove('hidden');
+        };
+        window.closeAccountModal = () => document.getElementById('account-modal').classList.add('hidden');
+
+        window.handleChangeEmail = async () => {
+            const newEmail = document.getElementById('edit-new-email').value.trim().toLowerCase();
+            const errEl = document.getElementById('change-email-error');
+            const okBox = document.getElementById('change-email-success');
+            const btn = document.getElementById('change-email-btn');
+            errEl.classList.add('hidden');
+            okBox.classList.add('hidden');
+
+            if (!newEmail || !newEmail.includes('@')) {
+                errEl.textContent = 'Please enter a valid new email address.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            const user = auth.currentUser;
+            if (!user) {
+                errEl.textContent = 'Session expired. Please log out and log back in first.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            if (user.email && user.email.toLowerCase() === newEmail) {
+                errEl.textContent = 'This is already your current email address.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            try {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+                await verifyBeforeUpdateEmail(user, newEmail);
+                await updateDoc(doc(db, 'students', user.uid), { pendingEmail: newEmail });
+                document.getElementById('change-email-success-text').textContent =
+                    `Verification sent to ${newEmail}! Open your inbox, click the link to verify, then log back in with your new email.`;
+                okBox.classList.remove('hidden');
+                showToast('Verification link sent to your new email!', 'success');
+            } catch (err) {
+                if (err.code === 'auth/requires-recent-login') {
+                    errEl.textContent = 'For security, please log out and log back in, then try changing your email again.';
+                } else {
+                    errEl.textContent = err.message || 'Could not send verification email.';
+                }
+                errEl.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-envelope"></i> Send Verification to New Email';
+            }
+        };
+
+        // --- Step 1A: Send Phone SMS OTP ---
         window.sendRegisterOtp = async () => {
             const name = document.getElementById('reg-name').value.trim();
             const adm = document.getElementById('reg-adm').value.trim().toUpperCase();
@@ -949,7 +1255,7 @@
             }
         };
 
-        // Step 1B: Verify Phone OTP & open Step 2 Modal (DO NOT write to DB yet)
+        // --- Step 1B: Verify Phone OTP & open Step 2 Modal (DO NOT write to DB yet) ---
         window.handleRegisterSubmit = async (e) => {
             e.preventDefault();
             const errEl = document.getElementById('reg-error');
@@ -967,8 +1273,8 @@
                     admissionNumber: document.getElementById('reg-adm').value.trim().toUpperCase(),
                     phone: document.getElementById('reg-phone').value.replace(/\D/g, '').slice(-10)
                 };
-                await signOut(auth); // Sign out temporary phone session before creating email+password account
-                closeRegisterModal();
+                await signOut(auth);
+                window.closeRegisterModal();
                 document.getElementById('register-step2-modal').classList.remove('hidden');
             } catch (err) {
                 errEl.textContent = 'Invalid OTP. Please check and try again.';
@@ -976,7 +1282,7 @@
             }
         };
 
-        // Step 2A: Create Auth user & send free Email Verification link
+        // --- Step 2A: Create Auth user & send free Email Verification link ---
         window.sendEmailVerificationForSignup = async () => {
             const email = document.getElementById('reg-email').value.trim().toLowerCase();
             const password = document.getElementById('reg-password').value;
@@ -1014,7 +1320,7 @@
             }
         };
 
-        // Step 2B: Confirm emailVerified === true BEFORE saving to Firestore
+        // --- Step 2B: Confirm emailVerified === true BEFORE saving to Firestore ---
         window.handleFinalizeAccount = async (e) => {
             e.preventDefault();
             const errEl = document.getElementById('reg-step2-error');
@@ -1037,17 +1343,17 @@
                     email: user.email.toLowerCase(),
                     createdAt: new Date().toISOString()
                 });
-                closeRegisterStep2Modal();
+                window.closeRegisterStep2Modal();
                 pendingRegistration = null;
                 document.getElementById('student-identifier').value = user.email;
-                alert('Account verified and created successfully! You can now log in.');
+                showToast('Account verified and created successfully! You can now log in.', 'success');
             } catch (err) {
                 errEl.textContent = err.message || 'Failed to save student account.';
                 errEl.classList.remove('hidden');
             }
         };
 
-        // Login with Email OR Phone OR Admission Number + Password (NO OTP)
+        // --- Login with Email OR Phone OR Admission Number + Password (NO OTP) ---
         window.handleStudentLogin = async (e) => {
             e.preventDefault();
             const idErr = document.getElementById('login-id-error');
@@ -1081,15 +1387,18 @@
                     await signOut(auth);
                     return;
                 }
-                document.getElementById('auth-view').classList.add('hidden');
-                document.getElementById('student-view').classList.remove('hidden');
+                const profileSnap = await getDoc(doc(db, 'students', cred.user.uid));
+                const profile = profileSnap.exists() ? profileSnap.data() : { name: 'Student', admissionNumber: 'N/A', phone: '' };
+                saveSession({ role: 'student', student: { uid: cred.user.uid, email: cred.user.email, ...profile } });
+                showToast(`Welcome, ${escapeHTML(profile.name)}!`, 'success');
+                renderApp();
             } catch (err) {
                 pwErr.textContent = 'Invalid credentials or password.';
                 pwErr.classList.remove('hidden');
             }
         };
 
-        // Forgot Password (sends reset link to email)
+        // --- Forgot Password ---
         window.handleForgotPasswordSubmit = async (e) => {
             e.preventDefault();
             const email = document.getElementById('forgot-email').value.trim().toLowerCase();
@@ -1105,6 +1414,388 @@
                 errEl.classList.remove('hidden');
             }
         };
+
+        // --- Student Complaints (Firestore) ---
+        window.handleCreateComplaint = async (e) => {
+            e.preventDefault();
+            const session = getSession();
+            if (!session || !session.student) return;
+
+            const floor = document.getElementById('comp-floor').value;
+            const { submittedDate, submittedTime } = getISTDateParts();
+            const ticketId = await generateTicketId(floor);
+            const payload = {
+                ticketId,
+                studentUid: session.student.uid,
+                studentName: session.student.name,
+                admissionNumber: session.student.admissionNumber,
+                studentPhone: session.student.phone || '',
+                category: document.getElementById('comp-category').value,
+                floor,
+                room: document.getElementById('comp-room').value.trim(),
+                title: document.getElementById('comp-title').value.trim(),
+                description: document.getElementById('comp-description').value.trim(),
+                photoUrl: selectedPhotoDataUrl || null,
+                status: 'Pending',
+                remarks: '',
+                submittedDate,
+                submittedTime,
+                createdAt: new Date().toISOString()
+            };
+
+            try {
+                await addDoc(collection(db, 'complaints'), payload);
+                document.getElementById('new-complaint-form').reset();
+                window.removeSelectedPhoto();
+                showToast(`Complaint <strong>${escapeHTML(ticketId)}</strong> submitted!`, 'success');
+                window.renderStudentComplaints();
+            } catch (err) {
+                showToast(err.message || 'Failed to submit complaint.', 'error');
+            }
+        };
+
+        window.renderStudentComplaints = async () => {
+            const session = getSession();
+            if (!session || !session.student) return;
+            document.getElementById('student-nav-name').textContent = session.student.name;
+            document.getElementById('student-nav-adm').textContent = `(${session.student.admissionNumber})`;
+
+            try {
+                const q = query(collection(db, 'complaints'), where('studentUid', '==', session.student.uid));
+                const snap = await getDocs(q);
+                const list = snap.docs.map(d => ({ _id: d.id, ...d.data() }))
+                    .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+
+                const pendingCount = list.filter(c => c.status === 'Pending').length;
+                document.getElementById('student-stat-total').textContent = list.length;
+                document.getElementById('student-stat-pending').textContent = pendingCount;
+                document.getElementById('student-stat-progress').textContent = list.filter(c => c.status === 'In Progress').length;
+                document.getElementById('student-stat-resolved').textContent = list.filter(c => c.status === 'Resolved').length;
+                document.getElementById('student-list-count').textContent = `${list.length} Ticket${list.length === 1 ? '' : 's'}`;
+
+                const banner = document.getElementById('pending-limit-banner');
+                const submitBtn = document.getElementById('submit-complaint-btn');
+                if (pendingCount >= 3) {
+                    banner.classList.remove('hidden');
+                    submitBtn.disabled = true;
+                } else {
+                    banner.classList.add('hidden');
+                    submitBtn.disabled = false;
+                }
+
+                const container = document.getElementById('student-complaints-container');
+                if (list.length === 0) {
+                    container.innerHTML = `<div class="p-10 text-center text-slate-500"><p class="font-semibold text-slate-700">No complaints yet</p><p class="text-xs mt-1">Use the form on the left to submit your first hostel complaint.</p></div>`;
+                    return;
+                }
+                container.innerHTML = list.map(c => `
+                    <div class="p-5 hover:bg-slate-50/80 transition-colors space-y-3">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div class="space-y-1">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="font-mono text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-md">${escapeHTML(c.ticketId)}</span>
+                                    <span class="text-xs font-medium text-slate-500"><i class="fa-regular fa-calendar mr-1"></i>${escapeHTML(c.submittedDate)} &bull; ${escapeHTML(c.submittedTime)}</span>
+                                </div>
+                                <h4 class="font-bold text-slate-900 text-sm sm:text-base">${escapeHTML(c.title)}</h4>
+                            </div>
+                            ${getStatusBadge(c.status)}
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">${escapeHTML(c.description)}</p>
+                        ${c.photoUrl ? `<div class="pt-1"><img src="${c.photoUrl}" alt="Complaint Photo" onclick="openPhotoModal(this.src, '${escapeHTML(c.ticketId)}')" class="w-28 h-20 object-cover rounded-xl border border-slate-200 cursor-zoom-in shadow-sm"></div>` : ''}
+                        <div class="flex flex-wrap items-center gap-2 pt-1 text-xs font-semibold">
+                            <span class="px-2.5 py-1 rounded-full bg-purple-50 text-purple-700 border border-purple-200"><i class="fa-solid fa-tag mr-1"></i>${escapeHTML(c.category)}</span>
+                            <span class="px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200"><i class="fa-solid fa-layer-group mr-1"></i>${escapeHTML(c.floor)} Floor</span>
+                            <span class="px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200"><i class="fa-solid fa-door-open mr-1"></i>Room ${escapeHTML(c.room)}</span>
+                        </div>
+                        ${c.remarks ? `<div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3 text-xs text-slate-700 flex items-start gap-2"><i class="fa-solid fa-comment-dots text-indigo-500 mt-0.5"></i><div><span class="font-semibold text-slate-900">Admin Remarks:</span> ${escapeHTML(c.remarks)}</div></div>` : ''}
+                    </div>
+                `).join('');
+            } catch (err) {
+                showToast(err.message || 'Failed to load complaints.', 'error');
+            }
+        };
+
+        // --- Admin Dashboard (Firestore) ---
+        window.setAdminStatusFilter = (status) => {
+            document.getElementById('admin-filter-status').value = status;
+            window.syncStatCardHighlight();
+            window.renderAdminComplaints();
+        };
+
+        window.syncStatCardHighlight = () => {
+            const current = document.getElementById('admin-filter-status').value;
+            ['All', 'Pending', 'In Progress', 'Resolved'].forEach(s => {
+                const el = document.getElementById(`card-filter-${s}`);
+                if (!el) return;
+                el.classList.toggle('ring-2', s === current);
+                el.classList.toggle('ring-offset-1', s === current);
+            });
+        };
+
+        window.renderAdminComplaints = async () => {
+            const session = getSession();
+            if (!session || session.role !== 'admin') return;
+            document.getElementById('admin-nav-email').textContent = session.admin?.email || 'admin@hostel';
+
+            try {
+                const snap = await getDocs(collection(db, 'complaints'));
+                const all = snap.docs.map(d => ({ _id: d.id, ...d.data() }))
+                    .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+                cachedAdminComplaints = all;
+
+                document.getElementById('admin-stat-total').textContent = all.length;
+                document.getElementById('admin-stat-pending').textContent = all.filter(c => c.status === 'Pending').length;
+                document.getElementById('admin-stat-progress').textContent = all.filter(c => c.status === 'In Progress').length;
+                document.getElementById('admin-stat-resolved').textContent = all.filter(c => c.status === 'Resolved').length;
+
+                const searchQ = document.getElementById('admin-search').value.trim().toLowerCase();
+                const statusFilter = document.getElementById('admin-filter-status').value;
+                const categoryFilter = document.getElementById('admin-filter-category').value;
+
+                const filtered = all.filter(c => {
+                    const matchesQuery = !searchQ ||
+                        (c.ticketId || '').toLowerCase().includes(searchQ) ||
+                        (c.studentName || '').toLowerCase().includes(searchQ) ||
+                        (c.admissionNumber || '').toLowerCase().includes(searchQ) ||
+                        (c.room || '').toLowerCase().includes(searchQ) ||
+                        (c.title || '').toLowerCase().includes(searchQ) ||
+                        (c.studentPhone || '').includes(searchQ);
+                    const matchesStatus = statusFilter === 'All' || c.status === statusFilter;
+                    const matchesCategory = categoryFilter === 'All' || c.category === categoryFilter;
+                    return matchesQuery && matchesStatus && matchesCategory;
+                });
+
+                const container = document.getElementById('admin-complaints-container');
+                if (filtered.length === 0) {
+                    container.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-12 text-center text-slate-500"><p class="font-semibold text-slate-700">No matching complaints found</p></div>`;
+                    return;
+                }
+                container.innerHTML = filtered.map(c => `
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
+                        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+                            <div class="flex-1 space-y-2.5">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="font-mono text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-md">${escapeHTML(c.ticketId)}</span>
+                                    <span class="text-xs font-bold text-slate-900 bg-slate-100 border border-slate-200 px-2.5 py-0.5 rounded-md"><i class="fa-solid fa-user mr-1 text-slate-500"></i>${escapeHTML(c.studentName)}</span>
+                                    <span class="text-xs font-bold text-violet-700 bg-violet-50 border border-violet-200 px-2.5 py-0.5 rounded-md">${escapeHTML(c.admissionNumber)}</span>
+                                    ${getStatusBadge(c.status)}
+                                    <span class="text-xs text-slate-500 font-medium"><i class="fa-regular fa-calendar mr-1"></i>${escapeHTML(c.submittedDate)} &bull; <i class="fa-regular fa-clock ml-1 mr-1"></i>${escapeHTML(c.submittedTime)}</span>
+                                </div>
+                                <h4 class="text-base sm:text-lg font-bold text-slate-900">${escapeHTML(c.title)}</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed">${escapeHTML(c.description)}</p>
+                                ${c.photoUrl ? `<div class="pt-1"><img src="${c.photoUrl}" alt="Complaint Attachment" onclick="openPhotoModal(this.src, '${escapeHTML(c.ticketId)}')" class="w-32 h-24 object-cover rounded-xl border border-slate-200 cursor-zoom-in shadow-sm"></div>` : ''}
+                                <div class="flex flex-wrap items-center gap-2 pt-1 text-xs font-semibold">
+                                    <span class="px-2.5 py-1 rounded-full bg-purple-50 text-purple-700 border border-purple-200"><i class="fa-solid fa-tag mr-1"></i>${escapeHTML(c.category)}</span>
+                                    <span class="px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200"><i class="fa-solid fa-layer-group mr-1"></i>${escapeHTML(c.floor)} Floor</span>
+                                    <span class="px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200"><i class="fa-solid fa-door-open mr-1"></i>Room ${escapeHTML(c.room)}</span>
+                                    <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200"><i class="fa-solid fa-phone mr-1"></i>+91 ${escapeHTML(c.studentPhone || 'N/A')}</span>
+                                </div>
+                            </div>
+                            <div class="w-full lg:w-80 bg-slate-50 rounded-2xl p-4 border border-slate-200/70 space-y-3 shrink-0">
+                                <div>
+                                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Update Status</label>
+                                    <select id="status-${c._id}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-medium bg-white">
+                                        <option value="Pending" ${c.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                                        <option value="In Progress" ${c.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                                        <option value="Resolved" ${c.status === 'Resolved' ? 'selected' : ''}>Resolved</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Admin Remarks</label>
+                                    <textarea id="remarks-${c._id}" rows="2" placeholder="Add resolution note..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white resize-none">${escapeHTML(c.remarks || '')}</textarea>
+                                </div>
+                                <button type="button" onclick="updateComplaint('${c._id}', '${escapeHTML(c.ticketId)}')" class="w-full py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-floppy-disk"></i> Save Update
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (err) {
+                showToast(err.message || 'Failed to load complaints.', 'error');
+            }
+        };
+
+        window.updateComplaint = async (id, ticketId) => {
+            const status = document.getElementById(`status-${id}`).value;
+            const remarks = document.getElementById(`remarks-${id}`).value.trim();
+            try {
+                await updateDoc(doc(db, 'complaints', id), {
+                    status,
+                    remarks,
+                    resolvedAt: status === 'Resolved' ? new Date().toISOString() : null
+                });
+                showToast(`Updated <strong>${escapeHTML(ticketId)}</strong> to <em>${escapeHTML(status)}</em>.`, 'success');
+                window.renderAdminComplaints();
+            } catch (err) {
+                showToast(err.message || 'Failed to update complaint.', 'error');
+            }
+        };
+
+        // --- Admin Management Modal ---
+        window.openManagementModal = () => {
+            const modal = document.getElementById('management-modal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+        };
+        window.closeManagementModal = () => {
+            const modal = document.getElementById('management-modal');
+            if (modal) modal.classList.add('hidden');
+        };
+
+        window.openStudentsModal = () => {
+            const modal = document.getElementById('students-modal');
+            if (!modal) return;
+            const searchInput = document.getElementById('student-dir-search');
+            if (searchInput) searchInput.value = '';
+            modal.classList.remove('hidden');
+            window.loadStudentsDirectory();
+        };
+        window.closeStudentsModal = () => {
+            const modal = document.getElementById('students-modal');
+            if (modal) modal.classList.add('hidden');
+        };
+
+        window.renderStudentsDirectory = () => {
+            const list = document.getElementById('mgmt-students-list');
+            const countEl = document.getElementById('mgmt-student-count');
+            const queryText = (document.getElementById('student-dir-search')?.value || '').trim().toLowerCase();
+
+            const filtered = cachedStudents.filter(s => {
+                if (!queryText) return true;
+                return (
+                    (s.name || '').toLowerCase().includes(queryText) ||
+                    (s.phone || '').toLowerCase().includes(queryText) ||
+                    (s.email || '').toLowerCase().includes(queryText) ||
+                    (s.admissionNumber || '').toLowerCase().includes(queryText)
+                );
+            });
+
+            if (countEl) {
+                countEl.textContent = queryText
+                    ? `${filtered.length} of ${cachedStudents.length} Student${cachedStudents.length === 1 ? '' : 's'}`
+                    : `${cachedStudents.length} Student${cachedStudents.length === 1 ? '' : 's'}`;
+            }
+
+            if (filtered.length === 0) {
+                list.innerHTML = `<div class="p-6 text-center text-xs text-slate-500">${queryText ? 'No matching students found.' : 'No registered students yet.'}</div>`;
+                return;
+            }
+
+            list.innerHTML = filtered.map(s => {
+                const createdLabel = s.createdAt
+                    ? new Date(s.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true })
+                    : 'N/A';
+                return `
+                <div class="p-4 flex flex-wrap items-center justify-between gap-3 hover:bg-slate-50/70 transition-colors">
+                    <div class="space-y-1">
+                        <p class="text-sm font-bold text-slate-900">${escapeHTML(s.name)} <span class="text-xs font-semibold text-indigo-600 ml-1">(${escapeHTML(s.admissionNumber)})</span></p>
+                        <p class="text-xs text-slate-500"><i class="fa-solid fa-phone mr-1"></i>+91 ${escapeHTML(s.phone || 'N/A')} &bull; ${escapeHTML(s.email || '')}</p>
+                        <p class="text-[11px] font-medium text-emerald-700"><i class="fa-regular fa-calendar-plus mr-1"></i>Created: ${escapeHTML(createdLabel)}</p>
+                    </div>
+                    <button type="button" onclick="deleteStudentAccount('${s._id}', '${escapeHTML(s.name)}')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 text-xs font-semibold transition-colors">
+                        <i class="fa-solid fa-trash-can mr-1"></i> Delete
+                    </button>
+                </div>
+            `;
+            }).join('');
+        };
+
+        window.loadStudentsDirectory = async () => {
+            const list = document.getElementById('mgmt-students-list');
+            if (list) list.innerHTML = `<div class="p-6 text-center text-xs text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Loading registered students...</div>`;
+            try {
+                const snap = await getDocs(collection(db, 'students'));
+                cachedStudents = snap.docs.map(d => ({ _id: d.id, ...d.data() }))
+                    .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+                window.renderStudentsDirectory();
+            } catch (err) {
+                if (list) list.innerHTML = `<div class="p-6 text-center text-xs text-rose-600">${escapeHTML(err.message || 'Failed to load students.')}</div>`;
+                showToast(err.message || 'Failed to load students.', 'error');
+            }
+        };
+
+        window.deleteStudentAccount = async (id, name) => {
+            try {
+                await deleteDoc(doc(db, 'students', id));
+                showToast(`Deleted student account: ${escapeHTML(name)}`, 'info');
+                window.loadStudentsDirectory();
+            } catch (err) {
+                showToast(err.message || 'Failed to delete student.', 'error');
+            }
+        };
+
+        function getFilteredExportRows() {
+            const from = document.getElementById('export-from').value;
+            const to = document.getElementById('export-to').value;
+            return cachedAdminComplaints.filter(c => {
+                if (from && c.submittedDate < from) return false;
+                if (to && c.submittedDate > to) return false;
+                return true;
+            });
+        }
+
+        window.exportLogsCSV = () => {
+            const rows = getFilteredExportRows();
+            if (rows.length === 0) { showToast('No complaints found for selected date range.', 'info'); return; }
+            const headers = ['Ticket ID', 'Date', 'Time', 'Student Name', 'Admission No', 'Phone', 'Category', 'Floor', 'Room', 'Status', 'Title', 'Description', 'Remarks'];
+            const csv = [
+                headers.join(','),
+                ...rows.map(c => [
+                    c.ticketId, c.submittedDate, c.submittedTime, c.studentName, c.admissionNumber,
+                    c.studentPhone || '', c.category, c.floor, c.room, c.status, c.title, c.description, c.remarks || ''
+                ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','))
+            ].join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `ABESIT_Hostel_Complaints_${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Excel (CSV) log downloaded!', 'success');
+        };
+
+        window.exportLogsPDF = () => {
+            const rows = getFilteredExportRows();
+            if (rows.length === 0) { showToast('No complaints found for selected date range.', 'info'); return; }
+            const win = window.open('', '_blank');
+            if (!win) { showToast('Please allow pop-ups to export PDF.', 'error'); return; }
+            win.document.write(`
+                <html><head><title>ABESIT Hostel Complaint Log</title>
+                <style>body{font-family:Arial,sans-serif;padding:20px;font-size:11px;}table{width:100%;border-collapse:collapse;margin-top:12px;}th,td{border:1px solid #cbd5e1;padding:6px;text-align:left;}th{background:#f1f5f9;}</style></head>
+                <body><h2>ABESIT Hostel Maintenance Portal - Complaint Log</h2><p>Total Records: ${rows.length}</p>
+                <table><thead><tr><th>Ticket ID</th><th>Date & Time</th><th>Student</th><th>Admission No</th><th>Category</th><th>Floor / Room</th><th>Status</th><th>Title</th><th>Remarks</th></tr></thead>
+                <tbody>${rows.map(c => `<tr><td>${escapeHTML(c.ticketId)}</td><td>${escapeHTML(c.submittedDate)} ${escapeHTML(c.submittedTime)}</td><td>${escapeHTML(c.studentName)}</td><td>${escapeHTML(c.admissionNumber)}</td><td>${escapeHTML(c.category)}</td><td>${escapeHTML(c.floor)} / ${escapeHTML(c.room)}</td><td>${escapeHTML(c.status)}</td><td>${escapeHTML(c.title)}</td><td>${escapeHTML(c.remarks || '')}</td></tr>`).join('')}</tbody></table>
+                <script>window.onload=function(){window.print();}<\/script></body></html>
+            `);
+            win.document.close();
+        };
+
+        // --- App Router ---
+        function renderApp() {
+            const session = getSession();
+            document.getElementById('auth-view').classList.add('hidden');
+            document.getElementById('student-view').classList.add('hidden');
+            document.getElementById('admin-view').classList.add('hidden');
+
+            if (!session) {
+                document.getElementById('auth-view').classList.remove('hidden');
+            } else if (session.role === 'student') {
+                document.getElementById('student-view').classList.remove('hidden');
+                const navName = document.getElementById('student-nav-name');
+                const navAdm = document.getElementById('student-nav-adm');
+                if (navName) navName.textContent = session.student?.name || 'Student';
+                if (navAdm) navAdm.textContent = session.student?.admissionNumber ? `(${session.student.admissionNumber})` : '';
+                window.renderStudentComplaints();
+            } else if (session.role === 'admin') {
+                document.getElementById('admin-view').classList.remove('hidden');
+                window.syncStatCardHighlight();
+                window.renderAdminComplaints();
+            }
+        }
+
+        renderApp();
     </script>
 </body>
 </html>
