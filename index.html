@@ -175,7 +175,7 @@
                                     <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
                                         <i class="fa-solid fa-id-card text-sm"></i>
                                     </span>
-                                    <input type="text" id="student-identifier" required placeholder="student@email.com, 9876543210 or 2026CSAI123"
+                                    <input type="text" id="student-identifier" required placeholder="student@email.com, 9876543210 or 2024B0101001"
                                         class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-600 transition-all">
                                 </div>
                                 <p id="login-id-error" class="text-xs text-rose-600 mt-1.5 hidden"></p>
@@ -659,12 +659,12 @@
             <form id="register-form" onsubmit="handleRegisterSubmit(event)" class="space-y-4">
                 <div>
                     <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Full Name</label>
-                    <input type="text" id="reg-name" required placeholder="e.g. Aditya Parihar"
+                    <input type="text" id="reg-name" required placeholder="e.g. Aarav Sharma"
                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-600">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Admission Number</label>
-                    <input type="text" id="reg-adm" required placeholder="e.g. 2026CSAI123"
+                    <input type="text" id="reg-adm" required placeholder="e.g. 2024B0101001"
                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-600">
                 </div>
                 <div>
@@ -805,12 +805,12 @@
 
         // Paste your 6-line firebaseConfig from Firebase Console here
         const firebaseConfig = {
-        apiKey: "AIzaSyBxLt1wtEp4UJtramTy_gaYmsbnJjuq3Q4",
-        authDomain: "otp-auth-a132a.firebaseapp.com",
-        projectId: "otp-auth-a132a",
-        storageBucket: "otp-auth-a132a.firebasestorage.app",
-        messagingSenderId: "547269766155",
-        appId: "1:547269766155:web:a09dbe67b63ae3be366b0e"
+            apiKey: "AIzaSyBxLt1wtEp4UJtramTy_gaYmsbnJjuq3Q4",
+            authDomain: "otp-auth-a132a.firebaseapp.com",
+            projectId: "otp-auth-a132a",
+            storageBucket: "otp-auth-a132a.firebasestorage.app",
+            messagingSenderId: "547269766155",
+            appId: "1:547269766155:web:a09dbe67b63ae3be366b0e"
         };
 
         const app = initializeApp(firebaseConfig);
@@ -853,6 +853,69 @@
             document.getElementById('forgot-error').classList.add('hidden');
         };
         window.closeForgotPasswordModal = () => document.getElementById('forgot-password-modal').classList.add('hidden');
+
+        // Switch between Student Login & Admin Login tabs
+        window.switchLoginTab = (tab) => {
+            const studentTab = document.getElementById('tab-student');
+            const adminTab = document.getElementById('tab-admin');
+            const studentForm = document.getElementById('student-login-form');
+            const adminForm = document.getElementById('admin-login-form');
+
+            const activeClasses = ['bg-white', 'text-indigo-700', 'shadow-sm'];
+            const inactiveClasses = ['text-slate-600', 'hover:text-slate-900'];
+
+            if (tab === 'admin') {
+                studentForm.classList.add('hidden');
+                adminForm.classList.remove('hidden');
+                adminTab.classList.add(...activeClasses);
+                adminTab.classList.remove(...inactiveClasses);
+                studentTab.classList.remove(...activeClasses);
+                studentTab.classList.add(...inactiveClasses);
+            } else {
+                adminForm.classList.add('hidden');
+                studentForm.classList.remove('hidden');
+                studentTab.classList.add(...activeClasses);
+                studentTab.classList.remove(...inactiveClasses);
+                adminTab.classList.remove(...activeClasses);
+                adminTab.classList.add(...inactiveClasses);
+            }
+        };
+
+        window.togglePasswordVisibility = () => {
+            const input = document.getElementById('admin-password');
+            const icon = document.getElementById('password-eye-icon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        };
+
+        window.handleAdminLogin = (e) => {
+            e.preventDefault();
+            const id = document.getElementById('admin-id').value.trim();
+            const pw = document.getElementById('admin-password').value;
+            const errEl = document.getElementById('admin-error');
+            errEl.classList.add('hidden');
+
+            if (id === 'admin@hostel' && pw === 'Ac@6307') {
+                document.getElementById('auth-view').classList.add('hidden');
+                document.getElementById('admin-view').classList.remove('hidden');
+                document.getElementById('admin-nav-email').textContent = id;
+            } else {
+                errEl.textContent = 'Invalid Admin ID or Password.';
+                errEl.classList.remove('hidden');
+            }
+        };
+
+        window.logout = async () => {
+            try { await signOut(auth); } catch (_) {}
+            document.getElementById('student-view').classList.add('hidden');
+            document.getElementById('admin-view').classList.add('hidden');
+            document.getElementById('auth-view').classList.remove('hidden');
+        };
 
         // Step 1A: Send Phone SMS OTP
         window.sendRegisterOtp = async () => {
